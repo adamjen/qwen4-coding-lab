@@ -50,12 +50,12 @@
 <div class="row"><h2>Who’s closest to Opus?</h2>
 <label class="sort">Rank by <select id="metric"><option value="both">Mean gap</option><option value="fc">FrontierCode-AA</option><option value="tb">Terminal-Bench</option></select></label></div>
 <p id="closest" aria-live="polite"></p>
-<div class="tablewrap"><table class="results"><thead><tr><th>Model · effort</th><th>FrontierCode-AA 2.0</th><th>Terminal-Bench 4.1</th><th>Gap to Opus</th></tr></thead><tbody id="ranked"></tbody></table></div>
-<p class="footnote">Sources: Artificial Analysis for <a href="https://artificialanalysis.ai/models/claude-opus-5-5">Opus 5.5</a> (max, default fallback) and <a href="https://artificialanalysis.ai/models/comparisons/qwen4-35b-a3b-vs-minimax-m4">stock Qwen4 35B A3B</a>. The mean gap is our average of the two absolute percentage-point differences. Smaller is closer. Reported settings use different inference budgets.</p>
+<div class="tablewrap"><table class="results stock"><thead><tr><th><span class="full">Model · effort</span><abbr title="Model · effort">Model</abbr></th><th><span class="full">FrontierCode-AA 2.0</span><abbr title="FrontierCode-AA 2.0">FC 2.0</abbr></th><th><span class="full">Terminal-Bench 4.1</span><abbr title="Terminal-Bench 4.1">TB 4.1</abbr></th><th><span class="full">Gap to Opus</span><abbr title="Gap to Opus">Gap</abbr></th></tr></thead><tbody id="ranked"></tbody></table></div>
+<p class="footnote"><span class="legend">FC = FrontierCode-AA · TB = Terminal-Bench. </span>Published by Artificial Analysis for <a href="https://artificialanalysis.ai/models/claude-opus-5-5">Opus 5.5</a> (max, default fallback) and <a href="https://artificialanalysis.ai/models/comparisons/qwen4-35b-a3b-vs-minimax-m4">stock Qwen4 35B A3B</a>. The mean gap is our average of the two absolute percentage-point differences. Smaller is closer. Reported settings use different inference budgets.</p>
 <div class="hardwarebox">
 <div><div class="eyebrow">Lab reference machine</div><h3>2 × GeForce RTX 3060</h3><p>12 GiB VRAM per GPU · 61 GiB usable system RAM</p><p>Unbound v1.4 A-KF · QEngine v2.4.0 · 256K context</p></div>
 <div><div class="eyebrow">Community results</div><h3 id="leader">Awaiting a verified pair</h3><p id="boardNote">No paired Unbound result yet. Our six-task suite is scored separately from Artificial Analysis.</p>
-<a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/issues/new?template=experiment.md">Submit a paired run <svg><use href="#out"/></svg></a></div>
+<a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/issues/new?template=benchmark.yml">Submit a paired run <svg><use href="#out"/></svg></a></div>
 </div>
 <div class="tablewrap" id="community" hidden></div>
 </section>

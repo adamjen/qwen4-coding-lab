@@ -1,0 +1,42 @@
+name: Paired benchmark result
+description: Submit a complete, sanitized candidate and Opus 5.5 pair for independent review.
+title: "[Result] "
+labels: ["evaluation"]
+body:
+  - type: input
+    id: revision
+    attributes:
+      label: Suite, protocol digest and git commit
+      description: Use the full digest printed by the runner.
+    validations:
+      required: true
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Model and hardware
+      description: Include candidate revision, quantization, runtime, both returned IDs, effort, generation cap, GPU class, VRAM per device and usable RAM. Omit host addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence
+      description: Attach or link the complete run.json, candidate.jsonl, opus.jsonl and report.json. Review every identifier. Do not share keys, raw reasoning or private prompts.
+    validations:
+      required: true
+  - type: textarea
+    id: review
+    attributes:
+      label: Reproduction and limitations
+      description: Give the exact commands with private URLs removed, failures, reruns, cost, deviations, independent audit status and credit preferences.
+    validations:
+      required: true
+  - type: checkboxes
+    id: controls
+    attributes:
+      label: Comparison safeguards
+      options:
+        - label: I included all tasks, timeouts and failures, and did not tune on this run's answers.
+          required: true
+        - label: I removed private details and have permission to share the evidence.
+          required: true

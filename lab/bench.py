@@ -217,6 +217,13 @@ def run(tasks, args, protocol):
     print("Saved", directory)
 
 
+def make_protocol(tasks, name, max_tokens=4096):
+    protocol = {"version": "python-function-v1", "image": IMAGE,
+                "max_tokens": max_tokens, "suite": name}
+    payload = canonical([tasks, PREFIX, WRAPPER, protocol])
+    return {**protocol, "digest": hashlib.sha256(payload.encode()).hexdigest()}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=["check", "verify", "run"])
@@ -231,9 +238,7 @@ def main():
         p.error("Set a shared output cap between 256 and 16384")
     try:
         tasks = validate(args.suite)
-        protocol = {"version": "python-function-v1", "image": IMAGE,
-                    "max_tokens": args.max_tokens, "suite": args.suite.name}
-        protocol["digest"] = hashlib.sha256(canonical([tasks, PREFIX, WRAPPER, protocol]).encode()).hexdigest()
+        protocol = make_protocol(tasks, args.suite.name, args.max_tokens)
         print(len(tasks), "tasks;", len(tasks) if args.with_opus else 0,
               "Opus calls if run;", args.max_tokens, "tokens per call;", protocol["digest"])
         if args.action == "verify":

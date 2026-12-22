@@ -40,7 +40,7 @@ Both arms see the exact same task brief, with no cases or reference code in the 
 - `run.json` records the UTC run time, model labels, image, cap, task count and protocol digest. The digest covers suite content, prompt prefix, wrapper, version and limits. Also record the git commit, runtime, exact checkpoint and any engine-side settings.
 - `candidate.jsonl` and, when paired, `opus.jsonl` have one outcome per task with duration, model ID and token usage when provided. Inspect them for identifiers before sharing.
 - `report.json` is written only for a completed pair. Open it in [the local report viewer](https://aryan0078.github.io/qwen4-coding-lab/#benchmark). Positive delta means the candidate scored higher. A single additional pass changes the six-task average by 16.67 points. Treat the interval as exploratory.
-- For the public board, submit an [experiment report](https://github.com/aryan0078/qwen4-coding-lab/issues/new?template=experiment.md) with sanitized rows, report, commit, model revision, precision, effort, accelerator and RAM summary, and all deviations. Include attribution and the independent reviewer's reproduction or audit. Do not upload credentials, endpoint addresses, private logs or proprietary outputs.
+- For the public board, submit an [experiment report](https://github.com/aryan0078/qwen4-coding-lab/issues/new?template=benchmark.yml) with sanitized rows, report, commit, model revision, precision, effort, accelerator and RAM summary, and all deviations. Include attribution and the independent reviewer's reproduction or audit. Do not upload credentials, endpoint addresses, private logs or proprietary outputs.
 - Reviewers check six unique task IDs against the frozen suite, exact digest at default cap, a complete matched pair, returned IDs and recomputed scores. Only after review add a record to [community.json](community.json) with fields `name`, `hardware`, `candidate`, `opus`, `issue` and `digest`. Use percentage values from the recomputed report and the evidence issue number. The site sorts by absolute gap. Rounding and ties do not establish a winner. Different suites and caps stay separate.
 
 ## Add a benchmark
@@ -57,4 +57,4 @@ python3 -m lab.bench verify --suite benchmarks/my-suite-v1
 python3 -m unittest discover -s tests -v
 ```
 
-Use the same `--suite` with `run`. Cross-suite comparisons are invalid. Open a PR with the digest, validation outputs and credit details. Keep sealed research tasks off GitHub.
+Name the directory with lowercase letters, digits and hyphens ending in `-v1`, `-v2` or the next positive integer version. CI validates the structure of every suite on PRs and verifies references in Docker on pushes to main. Use the same `--suite` with `run`. Cross-suite comparisons are invalid. Open a PR with the digest, validation outputs and credit details. Keep sealed research tasks off GitHub.

@@ -28,4 +28,8 @@ jobs:
         with:
           persist-credentials: false
       - run: docker pull "$(python3 -c 'from lab.bench import IMAGE; print(IMAGE)')"
-      - run: python3 -m lab.bench verify
+      - name: Verify references for reviewed suites
+        run: |
+          for suite in benchmarks/*/; do
+            python3 -m lab.bench verify --suite "$suite"
+          done
