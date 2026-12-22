@@ -49,6 +49,7 @@ def summary(file, model):
                 fenced=sum(r["format"] == "fenced" for r in rows.values()),
                 original=sum(rows[k]["passed"] for k in ORIGINAL),
                 hard=sum(rows[k]["passed"] for k in TASKS.keys()-ORIGINAL),
+                tasks=[[k, k in ORIGINAL, r["format"], r["outcome"]] for k, r in sorted(rows.items())],
                 tracks={t: sum(r["passed"] for r in rows.values() if r["track"] == t)
                         for t in compare.TRACKS})
 
@@ -67,7 +68,8 @@ def credit(folder, run):
     require(all(isinstance(s, str) and s.strip() and len(s) <= 200 for s in info.values()), "Invalid credit")
     require(re.fullmatch("[0-9a-f]{40}", info["commit"]), "Use full git commit")
     return dict(author=author, name=info["name"], hardware=info["hardware"], model=info["model"],
-                utc=run["utc"], id=folder.name)
+                utc=run["utc"], id=folder.name, workers=run.get("workers"),
+                wall=run.get("inference_wall_seconds"))
 
 
 def open_entry(folder, run):

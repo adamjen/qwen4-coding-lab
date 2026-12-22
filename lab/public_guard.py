@@ -12,7 +12,7 @@ import unicodedata
 
 # Only these tracked assets and the regenerated public board enter Pages.
 SITE = {"index.html", "results.html"} | {"assets/" + filename for filename in (
-    "lab.css", "site.js", "results.js", "theme.js", "knot.js", "work.js", "mark.svg",
+    "lab.css", "site.js", "results.js", "live.js", "theme.js", "knot.js", "work.js", "mark.svg",
     "coffee.svg", "sponsor.svg", "geist.woff2", "geist-mono.woff2",
     "geist-LICENSE.txt", "geist-mono-LICENSE.txt")}
 RESERVED = re.compile(r"(?:^|[./_ -])(?:private|sealed|holdout|vault|training|train|datasets?)(?:$|[./_ -])")

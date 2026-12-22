@@ -108,7 +108,7 @@ summary{cursor:pointer;color:var(--blue);font-weight:560;font-size:15px}
 /* Core-v2 audit and paged author directory */
 .trackmeter{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:16px 0 10px}
 .trackmeter i{height:9px;border-radius:3px;background:linear-gradient(to right,var(--blue) var(--rate),var(--bar) var(--rate))}
-.trackmeter i:nth-child(1){--rate:83.3333%}.trackmeter i:nth-child(2){--rate:100%}.trackmeter i:nth-child(3){--rate:50%}
+.trackmeter i{--rate:0%}
 #baseline .pertrack{display:grid;grid-template-columns:repeat(3,1fr)}
 #runs{padding-block:36px 46px;border-top:1px solid var(--line)}
 #runs .footnote{margin-top:12px}#runs .search input{width:240px}
@@ -182,4 +182,18 @@ nav [aria-current]{color:var(--blue)}
  #totals{padding-block:36px 12px}.stats{grid-template-columns:1fr 1fr}.stats dd{font-size:34px}.block{padding-block:24px}
  .totals :is(th,td),.totals td:last-child{padding:11px 7px;font-size:12px;white-space:normal}
  .totals :is(th,td):first-child{min-width:0;position:static;box-shadow:none}
+}
+
+/* Live lab comparison */
+[hidden]{display:none!important}
+#bestModel{overflow-wrap:anywhere}
+.checked{color:var(--muted)}
+.distance small{display:block;color:var(--muted);font:450 13px Geist,sans-serif;margin-top:3px}
+.distance :is(th,td):first-child{white-space:normal;overflow-wrap:anywhere}
+.distance b{font-weight:570}
+.stockhead{margin-top:44px!important;flex-wrap:wrap}.stockhead h3{font-size:24px;letter-spacing:-.03em}
+@media(max-width:760px){
+ .distance :is(th,td),.distance td:last-child{padding:12px 7px;font-size:12px;white-space:normal}
+ .distance :is(th,td):first-child{min-width:0;position:static;box-shadow:none}
+ .distance small{font-size:11px}
 }

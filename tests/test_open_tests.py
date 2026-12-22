@@ -107,6 +107,15 @@ class OpenTests(unittest.TestCase):
         self.assertIn("assets/results.js", page)
         self.assertNotIn('href="#runs"', page)
 
+    def test_home_page_results_come_from_reports(self):
+        page = (catalog.ROOT / "docs/index.html").read_text()
+        self.assertIn("assets/live.js", page)
+        self.assertNotRegex(page, r"\d+ / 18 passed|77\.8%")
+        for run in catalog.reports(catalog.ROOT / "reports")[0]:
+            self.assertEqual(len(run["tasks"]), 18)
+            self.assertEqual(sum(t[3] == "pass" for t in run["tasks"]), run["passed"])
+            self.assertEqual(sum(t[1] and t[3] == "pass" for t in run["tasks"]), run["original"])
+
 
 if __name__ == "__main__":
     unittest.main()

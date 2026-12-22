@@ -66,7 +66,7 @@ function show(data) {
   }));
 }
 
-fetch('totals.json').then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(show).catch(() => {
+live(show, () => {
   $('#state').textContent = 'Results could not be loaded. The reports are still available on GitHub.';
   $('#gap').textContent = 'Results could not be loaded.';
 });
