@@ -15,15 +15,34 @@ Test bench
 Author and GitHub handle
 Task authors, reviewers and compute credits (with permission)
 AI assistance and independent checks
-Git commit and commands
+Public harness commit that ran the benchmark, and commands
 Public file and data checks, independent audit status or unavailable
 Unit tests, reference verification and failures
 Live benchmark or reason skipped
-Suite, digest, model revision, precision, runtime and hardware
+Suite and digest
+Engine name and exact version
+Model file repository, revision, filename and quant
+Hardware
 Workers, generation limit, reasoning setting, other defaults or overrides, elapsed time
 All tasks, per-track passes, strict audit, errors, truncations and aborted runs
 Evidence folder, limitations and reproducibility notes
 ```
+
+## Identify the run exactly
+
+Record these before the run starts. Another person must be able to fetch the same code, model file and engine. If you cannot confirm a value, write "unconfirmed" in the README and say why. Never guess it. `credit.json` accepts only a full commit hash, so if yours is not public, explain that in the README.
+
+| Detail | What to give | Common mistake |
+|---|---|---|
+| **Harness commit** | The full output of `git rev-parse HEAD` in the clone that ran the benchmark. The commit must be public in this repository or your fork. Run `git status --short` too and describe any local changes. | A local commit that disappeared after a rebase, or the later commit that added the report |
+| **Engine** | Name and exact version or build, plus any proxy in front of it. List the settings that affect output. | "Latest", or the proxy without the engine behind it |
+| **Model file** | The repository that hosts the file you loaded, its 40-character revision and every filename. For a local conversion, give the source revision, the tool and version, and the file's SHA-256. | Linking the original model when you ran someone's GGUF, GPTQ or other quant |
+| **Quant** | The exact label, such as `UD-Q4_K_M` or GPTQ 8-bit, and who made it | "4-bit" |
+| **Reasoning setting** | `default`, or the exact value and how you applied it | Leaving it out |
+
+Put short values in `credit.json`, where each field holds up to 200 characters. Put the complete details in the report README. To change the reasoning setting, set `LAB_REASONING_EFFORT` for the run, for example `LAB_REASONING_EFFORT=xhigh`. Your engine must support it. Leave it unset for a paired run with `--with-opus`, because the runner would send the same fields to Opus.
+
+Only claim a score when its evidence files are in the report. Submit a second setting, quant or engine as its own run.
 
 ## Submit a measured run
 
@@ -35,7 +54,7 @@ python3 -m lab.baseline --base-url http://127.0.0.1:8000/v1 --model qwen4 --work
 ```
 
 2. Keep raw files in ignored `runs/`. Inspect the output for private identifiers. Create `reports/your-handle/20261222-trial-01/` on your branch using your lowercase GitHub handle and a unique lowercase run ID. Copy the complete sanitized `run.json` and `candidate.jsonl` there. For a paid paired comparison also include `opus.jsonl` and `report.json`. Never include secrets, logs, endpoint URLs, private paths, weights, full responses or reasoning.
-3. Add `credit.json` using the [template](../examples/credit-template.json). Use the exact 40-character harness commit, hardware, model revision, runtime and short AI disclosure. Use a preferred public display name or handle. Add a short README with the reproducible commands, reasoning setting, independent checks, all deviations, retry history and credit to task creators and reviewers.
+3. Add `credit.json` using the [template](../examples/credit-template.json). Fill in the harness commit, model file, quant, engine version and hardware as described in [Identify the run exactly](#identify-the-run-exactly), with a short AI disclosure. Use a preferred public display name or handle. Add a short README with the exact commands you ran, including `--author`, the reasoning setting, independent checks, all deviations, retry history and credit to task creators and reviewers.
 4. Run `python3 -m lab.catalog` and `python3 -m unittest discover -s tests -v`. For a local preview run `python3 -m lab.catalog --write` before serving docs. The website index is generated during deployment. Do not commit it or update anyone else's folder.
 5. Submit one PR per run. Link the issue and complete the test bench section. A reviewer checks authorship, permissions, task coverage, declared settings, evidence and any claimed replication. Public reports are self-reported unless explicitly replicated. A green test verifies structure, not honesty.
 

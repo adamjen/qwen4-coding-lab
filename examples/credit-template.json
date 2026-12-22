@@ -1,8 +1,8 @@
 {
   "name": "REPLACE with preferred public name or handle",
-  "model": "REPLACE with exact model revision and quantization",
+  "model": "REPLACE with the repository, revision, filename and quant of the model file you loaded",
   "hardware": "REPLACE with GPU count, class and memory per GPU",
-  "runtime": "REPLACE with serving engine and version",
-  "commit": "REPLACE with the full 40-character harness commit",
+  "runtime": "REPLACE with engine name and exact version, plus any proxy",
+  "commit": "REPLACE with the public 40-character commit that ran the benchmark (git rev-parse HEAD)",
   "ai_assistance": "REPLACE with the role of any AI tool, or none"
 }

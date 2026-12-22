@@ -14,14 +14,36 @@ body:
     id: revision
     attributes:
       label: Suite, protocol digest and git commit
-      description: Use the full digest printed by the runner.
+      description: Use the full digest printed by the runner. Give the public commit that ran the benchmark, from git rev-parse HEAD, not a local commit or the later report commit.
+    validations:
+      required: true
+  - type: input
+    id: model_file
+    attributes:
+      label: Exact model file and quant
+      description: Link the repository that hosts the file you loaded, not only the original model. Give its revision, filename and quant.
+      placeholder: owner/repository-GGUF @ 40-character revision, model-Q4_K_M.gguf, Q4_K_M
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Engine and exact version
+      description: Include any proxy in front of the engine and settings that affect output.
+    validations:
+      required: true
+  - type: input
+    id: reasoning
+    attributes:
+      label: Reasoning setting
+      description: Write default, or give the exact value and how you applied it.
     validations:
       required: true
   - type: textarea
     id: configuration
     attributes:
-      label: Model and hardware
-      description: Include candidate revision, quantization, runtime, returned model IDs, effort, generation cap, GPU class, VRAM per device and usable RAM. Omit host addresses.
+      label: Hardware and limits
+      description: Include returned model IDs, generation cap, workers, GPU class, VRAM per device and usable RAM. Omit host addresses.
     validations:
       required: true
   - type: textarea

@@ -25,5 +25,12 @@ For task PRs, show the starter failing and the reference passing. For experiment
 - Public author name and @handle, AI role, separate task and reviewer credits
 - Git commit, commands, test outcomes, failures and skipped checks
 - Live benchmark or reason skipped
-- For public development runs, link the report folder and give suite, digest, GPU, engine, generation cap, concurrency, all outcomes, strict audit, timing and aborts
+- For public development runs, link the report folder and give suite, digest, GPU, generation cap, concurrency, all outcomes, strict audit, timing and aborts
+- For a model run:
+  - Public harness commit that ran the benchmark (`git rev-parse HEAD`):
+  - Engine and exact version:
+  - Model file repository, revision and filename:
+  - Quant:
+  - Reasoning setting (`default` or the exact value):
+- [ ] Opened the commit and model file links to check they work, or marked them unconfirmed
 - [ ] Checked attribution, provenance and privacy against docs/REPORTING.md
