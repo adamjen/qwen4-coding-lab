@@ -137,7 +137,9 @@ def execute(profile="tiny", target="attention", steps=1, window=512, seed=42,
             require(path.stat().st_size <= LIMIT, "Release too large.")
             rows = release(path.read_bytes(), digest)
             require(len(rows) == steps, "Supply exactly one reviewed example per update.")
-            tok = AutoTokenizer.from_pretrained(ref["id"], **options)
+            # Unbound keeps its standard tokenizer and Jinja template in this subdirectory.
+            extra = {"subfolder": "tokenizer-compat"} if profile == "unbound" else {}
+            tok = AutoTokenizer.from_pretrained(ref["id"], **options, **extra)
             batches = [encode(tok, row, window) for row in rows]
         cls = Qwen2ForCausalLM if profile == "proxy" else Qwen4MoeForConditionalGeneration
         base = cls.from_pretrained(ref["id"], dtype=dtype, device_map={"": 0},
