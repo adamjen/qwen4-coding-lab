@@ -42,6 +42,8 @@ python3 -m lab.bench check --with-opus
 
 This previews the protocol without spending money. [Follow the setup and benchmark standard](docs/BENCHMARK.md) for Docker verification, candidate-only testing, an opt-in paid Opus comparison, adding versioned suites and submitting results. Open a paired report locally on the [website](https://aryan0078.github.io/qwen4-coding-lab/#benchmark).
 
+You can also run [164 open HumanEval+ tasks from Hugging Face](docs/BENCHMARK.md#run-the-open-humaneval-tests) as a separate suite. See [all published runs](https://aryan0078.github.io/qwen4-coding-lab/results.html).
+
 ## Model links
 
 | Hugging Face checkpoint | Role |

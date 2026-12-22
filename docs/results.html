@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmark totals · Qwen4 Coding Lab</title>
+<meta name="description" content="Contributor benchmark runs in Qwen4 Coding Lab, on our own tasks and open Hugging Face tests, with links to the evidence.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/lab.css?v=6">
+<script src="assets/results.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></symbol>
+</svg>
+<header id="top"><div class="wrap nav">
+<a href="./" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" class="logo" aria-hidden="true"><path d="M20 1 38 10 20 19 2 10ZM2 15l18 9 18-9v6l-18 9-18-9zm0 11 18 9 18-9v5L20 40 2 31z"/></svg>Qwen4 Coding Lab</a>
+<nav id="nav"><a href="results.html" aria-current="page">Results</a><a href="./#runs">Runs</a><a href="./#work">Open tasks</a><a href="./#benchmark">Benchmark</a><a href="./#research">Research</a><a href="./#ai">AI guide</a><a href="./#credits">Credits</a><a class="support-link" href="./#support"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5a5.4 5.4 0 0 0-8 0A5.4 5.4 0 0 0 4 13l8 8 8-8a5.4 5.4 0 0 0 0-8Z"/></svg>Sponsor</a></nav>
+<div class="actions">
+<label class="appearance">
+<svg class="system" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v4m-5 0h10"/></svg>
+<svg class="day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+<svg class="night" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
+<select id="theme" aria-label="Appearance"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+</label>
+<a class="button small" href="https://github.com/aryan0078/qwen4-coding-lab">GitHub <svg><use href="#out"/></svg></a></div>
+<button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</div></header>
+<main>
+<section class="wrap" id="totals">
+<h1>Benchmark totals</h1>
+<p class="lead">Contributor runs on our own tasks and on open Hugging Face tests, in one place. Each score links to its evidence.</p>
+<dl class="stats" id="stats" aria-live="polite"></dl>
+<p class="footnote" id="state">Loading results…</p>
+</section>
+<section class="wrap block"><h2>By test suite</h2>
+<p>The suites have different tasks and difficulty, so compare scores only within one suite.</p>
+<div class="tablewrap"><table class="results totals"><thead><tr><th>Suite</th><th>Tasks</th><th>Checks</th><th>Runs</th><th>Best score</th></tr></thead><tbody id="suites"></tbody></table></div>
+<p class="footnote">Core-v2 was written for this lab. HumanEval+ comes from <a href="https://huggingface.co/datasets/evalplus/humanevalplus">EvalPlus on Hugging Face</a> under Apache 2.0.</p></section>
+<section class="wrap block"><h2>How close to Opus 5.5?</h2>
+<p id="gap">Loading results…</p>
+<p class="footnote">Artificial Analysis has published scores for stock Qwen4 and Opus 5.5 on other tests. <a href="./#scores">See that comparison</a>.</p></section>
+<section class="wrap block"><div class="row"><h2>All runs</h2><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/docs/REPORTING.md">Add your run <svg><use href="#out"/></svg></a></div>
+<div id="all"></div>
+<noscript><a href="https://github.com/aryan0078/qwen4-coding-lab/tree/main/reports">View the reports on GitHub</a></noscript></section>
+<section class="wrap block"><h2>What the scores can’t show</h2>
+<ul class="limits">
+<li><b>Runs are self-reported.</b> We check that every task is present and that the totals add up. We don’t rerun each model.</li>
+<li><b>Models may have seen HumanEval+.</b> Its problems have been public since 2021, so a high score is weaker evidence than one on new tasks.</li>
+<li><b>One attempt has noise.</b> A single core-v2 task moves the score by 5.6 points.</li>
+</ul></section>
+</main>
+<footer class="wrap row"><a href="./" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" class="logo" aria-hidden="true"><path d="M20 1 38 10 20 19 2 10ZM2 15l18 9 18-9v6l-18 9-18-9zm0 11 18 9 18-9v5L20 40 2 31z"/></svg>Qwen4 Coding Lab</a><div class="footlinks"><a href="https://github.com/sponsors/aryan0078?frequency=recurring">Sponsor</a><a href="https://github.com/sponsors/aryan0078?frequency=one-time">Buy me a coffee</a><a href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/LICENSE">Apache 2.0</a></div></footer>
+</body></html>

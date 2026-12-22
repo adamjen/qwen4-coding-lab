@@ -4,7 +4,7 @@ from datetime import datetime
 import json
 from pathlib import Path
 import re
-from . import bench, compare
+from . import bench, compare, open_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = {t["id"]: t for t in bench.public_tasks(bench.CURRENT)}
@@ -53,21 +53,12 @@ def summary(file, model):
                         for t in compare.TRACKS})
 
 
-def entry(folder):
-    run = json.loads((folder / "run.json").read_text())
+def credit(folder, run):
+    """Checks shared by every suite."""
     info = json.loads((folder / "credit.json").read_text())
-    fields = {"version", "suite", "image", "max_tokens", "extraction", "digest", "author",
-              "utc", "candidate", "reference", "task_count"}
-    require(set(run) == (fields if run.get("reference") else
-                         fields | {"workers", "inference_wall_seconds"}), "Unexpected run fields")
     author = bench.public_author(run["author"])
     require(folder.parent.name == author[1:].lower(), "Folder must match the credited account")
     require(re.fullmatch("[a-z0-9][a-z0-9-]{1,79}", folder.name), "Invalid run ID")
-    require(run["version"] == "python-function-v2" and run["suite"] == "core-v2"
-            and run["task_count"] == len(TASKS) and run["digest"] == DIGEST
-            and run["max_tokens"] == 4096 and run["image"] == bench.IMAGE
-            and run["extraction"] == "single-python-fence-v1", "Wrong suite or limits")
-    require(run["reference"] in (None, bench.OPUS), "Unsupported comparison")
     require(isinstance(run["candidate"], str) and run["candidate"].strip(), "Missing model")
     time = datetime.fromisoformat(run["utc"])
     require(time.utcoffset() is not None and time.utcoffset().total_seconds() == 0, "Expected UTC")
@@ -75,32 +66,90 @@ def entry(folder):
             "Use the credit.json template")
     require(all(isinstance(s, str) and s.strip() and len(s) <= 200 for s in info.values()), "Invalid credit")
     require(re.fullmatch("[0-9a-f]{40}", info["commit"]), "Use full git commit")
+    return dict(author=author, name=info["name"], hardware=info["hardware"], model=info["model"],
+                utc=run["utc"], id=folder.name)
+
+
+def open_entry(folder, run):
+    """A HumanEval+ report. Listed apart from core-v2 because the scores are not comparable."""
+    expected = open_tests.protocol()
+    fields = set(expected) | {"author", "utc", "candidate", "task_count", "workers", "harness_commit",
+                              "harness_clean", "inference_wall_seconds", "reasoning"}
+    require(set(run) == fields, "Unexpected run fields")
+    require(all(run[k] == v for k, v in expected.items()) and run["task_count"] == len(open_tests.IDS),
+            "Wrong suite or limits")
+    require(isinstance(run["reasoning"], str) and re.fullmatch("[a-z0-9_-]{1,20}", run["reasoning"]),
+            "State the reasoning setting")
+    base = credit(folder, run)
+    require(json.loads((folder / "credit.json").read_text())["commit"] == run["harness_commit"],
+            "Credit the commit recorded by the runner")
+    rows = [json.loads(line) for line in (folder / "candidate.jsonl").read_text().splitlines()]
+    require([r.get("task") for r in rows] == open_tests.IDS, "Missing or extra tasks")
+    for row in rows:
+        require(set(row) == {"task", "model", "protocol", "outcome", "passed", "format", "finish", "seconds",
+                             "returned_model", "input_tokens", "output_tokens"}, "Unexpected public result fields")
+        require(row["protocol"] == run["digest"] and row["model"] == run["candidate"], "Wrong model or protocol")
+        require(row["outcome"] in STATES and row["passed"] is (row["outcome"] == "pass"),
+                "Inconsistent task outcome")
+        require(row["format"] in FORMATS, "Missing format audit")
+        require((row["finish"] in ("length", "max_tokens")) == (row["outcome"] == "truncated"),
+                "Truncation mismatch")
+        require(isinstance(row["seconds"], (int, float)) and 0 <= row["seconds"] < 86400, "Invalid latency")
+    ids = {r["returned_model"] for r in rows}
+    require(len(ids) == 1 and all(isinstance(i, str) and i.strip() for i in ids), "Unexpected response model")
+    return dict(base, reasoning=run["reasoning"], passed=sum(r["passed"] for r in rows))
+
+
+def entry(folder):
+    run = json.loads((folder / "run.json").read_text())
+    fields = {"version", "suite", "image", "max_tokens", "extraction", "digest", "author",
+              "utc", "candidate", "reference", "task_count"}
+    require(set(run) == (fields if run.get("reference") else
+                         fields | {"workers", "inference_wall_seconds"}), "Unexpected run fields")
+    base = credit(folder, run)
+    require(run["version"] == "python-function-v2" and run["suite"] == "core-v2"
+            and run["task_count"] == len(TASKS) and run["digest"] == DIGEST
+            and run["max_tokens"] == 4096 and run["image"] == bench.IMAGE
+            and run["extraction"] == "single-python-fence-v1", "Wrong suite or limits")
+    require(run["reference"] in (None, bench.OPUS), "Unsupported comparison")
     result = summary(folder/"candidate.jsonl", run["candidate"])
     pair = run["reference"] is not None
     require((folder/"opus.jsonl").exists() == pair, "Reference arm mismatch")
     opus = summary(folder/"opus.jsonl", bench.OPUS)["passed"] if pair else None
-    return dict(author=author, name=info["name"], hardware=info["hardware"], model=info["model"],
-                utc=run["utc"], id=folder.name, opus=opus, **result)
+    return dict(base, opus=opus, **result)
 
 
-def build(root):
-    data = []
+def reports(root):
+    core, open_runs = [], []
     seen = set()
     for folder in sorted(root.glob("*/*")):
         require(folder.is_dir() and not folder.is_symlink(), "Expected author/run directories")
-        row = entry(folder)
+        run = json.loads((folder / "run.json").read_text())
+        is_open = run.get("suite") == open_tests.SUITE
+        row = open_entry(folder, run) if is_open else entry(folder)
         key = (row["author"].lower(), row["utc"])
         require(key not in seen, "Duplicate author and time")
         seen.add(key)
-        data.append(row)
-    return sorted(data, key=lambda r: r["utc"], reverse=True)
+        (open_runs if is_open else core).append(row)
+    return tuple(sorted(x, key=lambda r: r["utc"], reverse=True) for x in (core, open_runs))
+
+
+def build(root):
+    return reports(root)[0]
+
+
+def totals(core, open_runs):
+    """Everything the public totals page shows, derived only from validated reports."""
+    return {"core": {"tasks": len(TASKS), "cases": sum(len(t["cases"]) for t in TASKS.values()), "runs": core},
+            "open": {"tasks": len(open_tests.IDS), "cases": open_tests.CASES, "runs": open_runs}}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Build the ignored website index")
     args = parser.parse_args()
-    data = build(ROOT / "reports")
-    print("Validated", len(data), "core-v2 reports")
+    data, open_data = reports(ROOT / "reports")
+    print("Validated", len(data), "core-v2 reports and", len(open_data), "HumanEval+ reports")
     if args.write:
         (ROOT/"docs/board.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf8")
+        (ROOT/"docs/totals.json").write_text(json.dumps(totals(data, open_data), ensure_ascii=False), encoding="utf8")

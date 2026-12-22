@@ -11,8 +11,8 @@ import sys
 import unicodedata
 
 # Only these tracked assets and the regenerated public board enter Pages.
-SITE = {"index.html"} | {"assets/" + filename for filename in (
-    "lab.css", "site.js", "theme.js", "knot.js", "work.js", "mark.svg",
+SITE = {"index.html", "results.html"} | {"assets/" + filename for filename in (
+    "lab.css", "site.js", "results.js", "theme.js", "knot.js", "work.js", "mark.svg",
     "coffee.svg", "sponsor.svg", "geist.woff2", "geist-mono.woff2",
     "geist-LICENSE.txt", "geist-mono-LICENSE.txt")}
 RESERVED = re.compile(r"(?:^|[./_ -])(?:private|sealed|holdout|vault|training|train|datasets?)(?:$|[./_ -])")
@@ -136,9 +136,10 @@ def site(output):
     (output / "assets").mkdir()
     for name in sorted(SITE):
         (output / name).write_bytes(git("cat-file", "blob", files["docs/" + name]))
-    board = Path("docs/board.json").read_bytes()
-    check_content("board.json", board)
-    (output / "board.json").write_bytes(board)
+    for name in ("board.json", "totals.json"):
+        data = Path("docs", name).read_bytes()
+        check_content(name, data)
+        (output / name).write_bytes(data)
 
 
 if __name__ == "__main__":

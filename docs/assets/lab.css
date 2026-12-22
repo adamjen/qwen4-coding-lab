@@ -162,3 +162,24 @@ summary{cursor:pointer;color:var(--blue);font-weight:560;font-size:15px}
 #colab .buttons{margin-top:24px}
 .footlinks{display:flex;flex-wrap:wrap;gap:10px 22px}
 .footlinks a:is(:hover,:focus-visible){color:var(--blue);text-decoration:underline}
+
+/* Benchmark totals */
+#totals{padding-block:56px 20px}
+#totals h1{font-size:clamp(40px,5vw,64px);line-height:1.05;margin:0 0 16px}
+.lead{font-size:18px;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:36px 0 16px;border-block:1px solid var(--line);padding-block:24px}
+.stats div{display:flex;flex-direction:column-reverse;gap:4px}
+.stats dt{font-size:14px;color:var(--muted)}
+.stats dd{margin:0;font-size:40px;line-height:1.1;font-weight:610;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.block{padding-block:32px}
+.block h2{font-size:clamp(26px,2.4vw,34px);margin-bottom:12px}
+.block>p{max-width:680px}.block>p+p{margin-top:12px}
+.block .runrow:first-child{border-top:0}
+.limits{margin:0;padding-left:20px;max-width:680px;color:var(--muted)}
+.limits li+li{margin-top:10px}.limits b{color:var(--black);font-weight:580}
+nav [aria-current]{color:var(--blue)}
+@media(max-width:760px){
+ #totals{padding-block:36px 12px}.stats{grid-template-columns:1fr 1fr}.stats dd{font-size:34px}.block{padding-block:24px}
+ .totals :is(th,td),.totals td:last-child{padding:11px 7px;font-size:12px;white-space:normal}
+ .totals :is(th,td):first-child{min-width:0;position:static;box-shadow:none}
+}

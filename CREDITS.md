@@ -22,6 +22,8 @@ The exact model revisions are in [models.json](models.json). These repositories 
 - [GitHub](https://github.com/) hosts code, Issues, Actions and Pages. CI uses [actions/checkout](https://github.com/actions/checkout) and [actions/setup-python](https://github.com/actions/setup-python). The site uses [upload-pages-artifact](https://github.com/actions/upload-pages-artifact) and [deploy-pages](https://github.com/actions/deploy-pages). Browser checks use [Playwright](https://playwright.dev/) and Chrome during development.
 - The website bundles Latin variable fonts from [Geist](https://github.com/vercel/geist-font) by the Geist Project Authors, distributed by [Fontsource](https://fontsource.org/). See the included SIL Open Font License files for [Geist](docs/assets/geist-LICENSE.txt) and [Geist Mono](docs/assets/geist-mono-LICENSE.txt). Project artwork and particle rendering are original to the site.
 
+- [HumanEval+](https://huggingface.co/datasets/evalplus/humanevalplus) by Liu et al. and the [EvalPlus](https://github.com/evalplus/evalplus) contributors provides the open test suite, under Apache 2.0. It extends [HumanEval](https://github.com/openai/human-eval) by Chen et al. at OpenAI, under MIT. The lab downloads a pinned copy and does not redistribute it.
+
 ## Research influences and proposed methods
 
 These papers inform experimental design. Listing research here does not mean its code or datasets have been included, or that its reported gains have been reproduced.

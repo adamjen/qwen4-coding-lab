@@ -4,7 +4,7 @@ Every contributor, including one working with AI, should leave enough evidence f
 
 ## Public reports only
 
-[Data boundaries](DATA.md) take precedence over every evidence request below. Never submit a private result folder, split manifest, hash, private path, task ID or per-task outcome. The board accepts public core-v2 runs only. Record the public file guard, development validation and independent audit status separately. Only the custodian can authorize a non-identifying aggregate statement outside this board.
+[Data boundaries](DATA.md) take precedence over every evidence request below. Never submit a private result folder, split manifest, hash, private path, task ID or per-task outcome. The site accepts public core-v2 and [HumanEval+](BENCHMARK.md#run-the-open-humaneval-tests) runs only, and lists them separately. Record the public file guard, development validation and independent audit status separately. Only the custodian can authorize a non-identifying aggregate statement outside this board.
 
 ## A report for every change
 
@@ -60,10 +60,10 @@ python3 -m lab.baseline --base-url http://127.0.0.1:8000/v1 --model qwen4 --work
 
 ## Same protocol, separate authors
 
-Every run gets its own folder so hundreds of contributors can submit without editing a shared file. Search the website by name, handle, hardware, model or run ID. Each row links to the full evidence. It is a history of experiments, not a ranking of people. Missing Opus results stay blank. The default board uses only core-v2 at the standard 4,096-token cap. Report other experimental protocols or different caps in their own issues.
+Every run gets its own folder so hundreds of contributors can submit without editing a shared file. Search the website by name, handle, hardware, model or run ID. Each row links to the full evidence. It is a history of experiments, not a ranking of people. Missing Opus results stay blank. HumanEval+ runs use the same folder layout and appear on the [benchmark totals page](https://aryan0078.github.io/qwen4-coding-lab/results.html), never on the core-v2 board. Their `credit.json` commit must match the one in `run.json`. The default board uses only core-v2 at the standard 4,096-token cap. Report other experimental protocols or different caps in their own issues.
 
 **Extra thinking is allowed.** You can submit a core-v2 run with a non-default reasoning setting, such as `xhigh`. State the exact setting and how you applied it in the report README and the PR. Write "default" if you did not change it. Submit runs with different settings as separate reports, each in its own folder. The suite, prompts, grader and 4,096-token cap stay the same.
 
-The board, `run.json` and protocol digest do not record the reasoning setting, so check each README before comparing runs. Do not present runs with different settings as a matched comparison.
+For core-v2, the board, `run.json` and protocol digest do not record the reasoning setting, so check each README before comparing runs. Do not present runs with different settings as a matched comparison.
 
 The index recalculates results from individual outcomes. An incomplete or inconsistent run must be explained in the issue and kept out of the comparison board. Do not publish a partial result as a complete run. To correct credit, update only the associated report with the contributor's consent and explain the change in a PR.
