@@ -163,6 +163,9 @@ def request(task, arm, args):
             headers["Authorization"] = "Bearer " + os.environ["LAB_API_KEY"]
     payload = {"model": model, "max_tokens": args.max_tokens,
                "messages": [{"role": "user", "content": PREFIX + task["prompt"]}]}
+    if os.getenv("LAB_REASONING_EFFORT"):  # Adam 2026-12-23: disclosed override, not a protocol change
+        payload["thinking"] = True
+        payload["reasoning_effort"] = os.environ["LAB_REASONING_EFFORT"]
     req = Request(url, canonical(payload).encode(), headers)
     with build_opener(NoRedirect()).open(req, timeout=300) as response:
         result = json.load(response)
