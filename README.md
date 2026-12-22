@@ -2,9 +2,9 @@
 
 [Project website](https://aryan0078.github.io/qwen4-coding-lab/) · [Goal tracker](https://github.com/aryan0078/qwen4-coding-lab/issues/18) · [Open tasks](https://aryan0078.github.io/qwen4-coding-lab/#work) · [Report a run](docs/REPORTING.md) · [AI guide](docs/AI_GUIDE.md) · [Credits](CREDITS.md)
 
-[![Sponsor](docs/assets/sponsor.svg)](https://aryan0078.github.io/qwen4-coding-lab/#support) [![Buy me a coffee](docs/assets/coffee.svg)](https://aryan0078.github.io/qwen4-coding-lab/#coffee)
+[![Sponsor](docs/assets/sponsor.svg)](https://github.com/sponsors/aryan0078?frequency=recurring) [![Buy me a coffee](docs/assets/coffee.svg)](https://github.com/sponsors/aryan0078?frequency=one-time)
 
-Stripe checkout is currently unavailable. You can still [contribute a benchmark run](docs/REPORTING.md) or [take on an open task](https://aryan0078.github.io/qwen4-coding-lab/#work).
+Choose a monthly sponsorship or a one-time coffee through GitHub Sponsors. You can also [contribute a benchmark run](docs/REPORTING.md) or [take on an open task](https://aryan0078.github.io/qwen4-coding-lab/#work).
 
 ## Goal
 
