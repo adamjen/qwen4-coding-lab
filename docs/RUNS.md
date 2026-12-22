@@ -1,6 +1,6 @@
 # Comparable runs
 
-For the live six-task Python function suite, see [the automated benchmark](BENCHMARK.md). This document covers the separate 24-task development study, which is being designed. The repository currently provides endpoint checks, a metadata planner and a paired scoring tool. It does not yet execute or grade arbitrary patches. The task harness must produce the decisions below.
+For the live 18-task Python function suite, see [the automated benchmark](BENCHMARK.md). This document covers the separate 24-task development study, which is being designed. The repository currently provides endpoint checks, a metadata planner and a paired scoring tool. It does not yet execute or grade arbitrary patches. The task harness must produce the decisions below.
 
 ## Freeze a run before collecting outputs
 

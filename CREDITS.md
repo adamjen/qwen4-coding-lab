@@ -18,8 +18,8 @@ The exact model revisions are in [models.json](models.json). These repositories 
 
 - [Artificial Analysis](https://artificialanalysis.ai/models/claude-opus-5-5) provides the published Opus comparison. [Stock Qwen4 results](https://artificialanalysis.ai/models/comparisons/qwen4-35b-a3b-vs-minimax-m4) supply four effort settings. The site displays selected results for [FrontierCode-AA 2.0](https://artificialanalysis.ai/evaluations/frontiercode-2-0), based on Cognition's FrontierCode, and [Terminal-Bench](https://www.tbench.ai/). The mean absolute gap is our descriptive calculation. No private benchmark data or official scores for our variants are included.
 - [Anthropic](https://platform.claude.com/docs/en/models/opus-5-5/overview) supplies the optional paid Claude Opus 5.5 API reference. The local candidate uses an OpenAI-compatible Chat Completions interface. A working integration is distinct from a completed paid run.
-- [Python and its community](https://www.python.org/), [Docker](https://www.docker.com/), [the official Python image maintainers](https://github.com/docker-library/python) and [Debian](https://www.debian.org/) provide the runtime and container foundations. The original six public development tasks ship under this project's license.
-- [GitHub](https://github.com/) hosts code, Issues, Actions and Pages. CI uses [actions/checkout](https://github.com/actions/checkout) and [actions/setup-python](https://github.com/actions/setup-python). Browser checks use [Playwright](https://playwright.dev/) and Chrome during development.
+- [Python and its community](https://www.python.org/), [Docker](https://www.docker.com/), [the official Python image maintainers](https://github.com/docker-library/python) and [Debian](https://www.debian.org/) provide the runtime and container foundations. The six original tasks and 12 additional core-v2 tasks ship under this project's license.
+- [GitHub](https://github.com/) hosts code, Issues, Actions and Pages. CI uses [actions/checkout](https://github.com/actions/checkout) and [actions/setup-python](https://github.com/actions/setup-python). The site uses [upload-pages-artifact](https://github.com/actions/upload-pages-artifact) and [deploy-pages](https://github.com/actions/deploy-pages). Browser checks use [Playwright](https://playwright.dev/) and Chrome during development.
 - The website bundles Latin variable fonts from [Geist](https://github.com/vercel/geist-font) by the Geist Project Authors, distributed by [Fontsource](https://fontsource.org/). See the included SIL Open Font License files for [Geist](docs/assets/geist-LICENSE.txt) and [Geist Mono](docs/assets/geist-mono-LICENSE.txt). Project artwork and particle rendering are original to the site.
 
 ## Research influences and proposed methods
@@ -46,3 +46,9 @@ Potential training tools include [Hugging Face PEFT](https://github.com/huggingf
 ## Adding or correcting credit
 
 Include source links, versions, roles, license or notice requirements and public handles with permission in the PR. Credit compute, design, review, replication and data work as well as code. Link evidence for measured contributions. Open a documentation issue to correct a credit. The project [Apache 2.0 license](LICENSE) covers original project work. Upstream assets retain their respective licenses.
+
+
+## Test bench contributors
+
+- [@aryan0078](https://github.com/aryan0078) provided the hardware, project direction and approval for the [first core-v2 run](reports/aryan0078/20261222-core-v2/README.md). OpenAI Codex generated the additional exercises and separate checks, implemented the parser and ran the authorized tests. No independent human replication is claimed.
+- The [author directory](https://aryan0078.github.io/qwen4-coding-lab/#runs) is built from each contributor's evidence. Individual task metadata retains the task creator. Use the [reporting guide](docs/REPORTING.md) to submit or update public credit.

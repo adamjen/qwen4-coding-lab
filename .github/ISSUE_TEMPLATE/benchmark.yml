@@ -1,8 +1,15 @@
-name: Paired benchmark result
-description: Submit a complete, sanitized candidate and Opus 5.5 pair for independent review.
+name: Test bench report
+description: Submit a complete candidate-only or paired run for review.
 title: "[Result] "
 labels: ["evaluation"]
 body:
+  - type: input
+    id: author
+    attributes:
+      label: Public display name and GitHub handle of the run author
+      description: Use your handle alone if preferred. Only credit others with permission.
+    validations:
+      required: true
   - type: input
     id: revision
     attributes:
@@ -14,21 +21,21 @@ body:
     id: configuration
     attributes:
       label: Model and hardware
-      description: Include candidate revision, quantization, runtime, both returned IDs, effort, generation cap, GPU class, VRAM per device and usable RAM. Omit host addresses.
+      description: Include candidate revision, quantization, runtime, returned model IDs, effort, generation cap, GPU class, VRAM per device and usable RAM. Omit host addresses.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: Sanitized evidence
-      description: Attach or link the complete run.json, candidate.jsonl, opus.jsonl and report.json. Review every identifier. Do not share keys, raw reasoning or private prompts.
+      description: Link the evidence PR with credit.json, run.json and candidate.jsonl. For a pair include opus.jsonl and report.json. Review every identifier. Do not share keys, raw reasoning or private prompts.
     validations:
       required: true
   - type: textarea
     id: review
     attributes:
       label: Reproduction and limitations
-      description: Give the exact commands with private URLs removed, failures, reruns, cost, deviations, independent audit status and credit preferences.
+      description: Give the exact commands with private URLs removed, failures, reruns, cost, deviations, independent audit status, AI help, skipped tests and credits.
     validations:
       required: true
   - type: checkboxes

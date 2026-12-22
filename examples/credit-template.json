@@ -1,0 +1,8 @@
+{
+  "name": "REPLACE with preferred public name or handle",
+  "model": "REPLACE with exact model revision and quantization",
+  "hardware": "REPLACE with GPU count, class and memory per GPU",
+  "runtime": "REPLACE with serving engine and version",
+  "commit": "REPLACE with the full 40-character harness commit",
+  "ai_assistance": "REPLACE with the role of any AI tool, or none"
+}

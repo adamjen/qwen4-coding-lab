@@ -37,3 +37,9 @@ Use the editor or assistant you prefer. You remain responsible for the code, lic
 **Example disclosure**
 
 > An AI assistant drafted the input parser and suggested edge cases. I independently checked tied values, reproduced a failing fixture, reviewed the changes and ran the offline tests. No model endpoint or GPU was used.
+
+## Ask the assistant to report the test bench
+
+> Read AGENTS.md and docs/REPORTING.md. Write a Test bench section with my approved public display name and GitHub handle, AI assistance, commands, actual outputs and checks that were skipped. Do not spend money, run inference, alter engine settings or publish without my authorization. For a live run, preserve first attempts, errors, truncations and the Markdown audit. Validate the evidence folder and give me the diff to review. Never infer scores or identity.
+
+[Reporting checklist and submission format](REPORTING.md) · [Credit template](../examples/credit-template.json)

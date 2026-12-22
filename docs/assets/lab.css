@@ -104,3 +104,26 @@ summary{cursor:pointer;color:var(--blue);font-weight:560;font-size:15px}
  .raw th:first-child,.raw td:first-child{min-width:0;position:static;box-shadow:none}
 }
 @media(max-width:380px){.nav .small svg{display:none}.nav .small{padding:0 7px}.actions{gap:5px}.menu{padding-left:2px}.firstscore{padding:12px}.pertrack{font-size:12px}}
+
+/* Core-v2 audit and paged author directory */
+.trackmeter{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:16px 0 10px}
+.trackmeter i{height:9px;border-radius:3px;background:linear-gradient(to right,var(--blue) var(--rate),var(--bar) var(--rate))}
+.trackmeter i:nth-child(1){--rate:83.3333%}.trackmeter i:nth-child(2){--rate:100%}.trackmeter i:nth-child(3){--rate:50%}
+#baseline .pertrack{display:grid;grid-template-columns:repeat(3,1fr)}
+#runs{padding-block:36px 46px;border-top:1px solid var(--line)}
+#runs .footnote{margin-top:12px}#runs .search input{width:240px}
+.runrow{display:grid;align-items:center;gap:22px;grid-template-columns:1fr 2fr 1fr auto;padding:19px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.runrow small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.runrow b{font-weight:560;font-size:15px}
+.rscore{font-variant-numeric:tabular-nums}
+.pager{border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding-top:17px;font-size:14px}
+.pager span{margin-right:auto;color:var(--muted)}.pager button{color:var(--blue);font-weight:570}
+.pager button:disabled{color:var(--muted);opacity:.65;cursor:default}
+#backIssues[hidden]{display:none}.history{margin:26px auto}.archive{margin-top:22px}
+#breakdown td:first-child{overflow-wrap:anywhere}
+@media(min-width:981px) and (max-width:1200px){.nav{gap:9px}nav{gap:12px;font-size:13px}}
+@media(max-width:760px){
+ .runrow{grid-template-columns:1fr 1fr;gap:12px}.runrow div:nth-child(2){grid-area:2/1/3/-1}.runrow .rscore{text-align:right}
+ #runs .search input{width:100%}#runs .tools{flex-direction:column}#runs .sort{display:flex;align-items:center}
+ #runs select{flex:1;min-width:0}.runrow>a{grid-column:1/-1}.pager{font-size:12px}.archive .footnote{margin-top:12px}
+}

@@ -40,3 +40,29 @@ class V2(unittest.TestCase):
         self.assertEqual(len(self.tasks),18)
         for t in bench.validate(bench.SUITE):
             self.assertIn(t,self.tasks)
+
+
+class CatalogChecks(unittest.TestCase):
+    def test_public_rows(self):
+        from lab import catalog
+        entries = catalog.build(catalog.ROOT / "reports")
+        first = next(r for r in entries if r["author"] == "@aryan0078" and r["id"] == "20261222-core-v2")
+        self.assertEqual((first["passed"], first["original"], first["hard"], first["strict"],
+                          first["fenced"], first["opus"]), (14, 4, 10, 0, 17, None))
+        self.assertEqual(first["tracks"], {"web": 6, "algo": 3, "repo": 5})
+        self.assertEqual(catalog.DIGEST, "1aec42e44464c643256d7ecc567c100fe31f5a655144fffaafb5afb0fd30cef9")
+
+    def test_reject_incomplete_or_forged(self):
+        import tempfile
+        import json
+        from pathlib import Path
+        from lab import catalog
+        example = catalog.ROOT / "reports/aryan0078/20261222-core-v2/candidate.jsonl"
+        lines = example.read_text().splitlines()
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "rows.jsonl"
+            for wrong in (lines[:-1], lines + [lines[0]],
+                          [json.dumps(dict(json.loads(lines[0]), passed=True))]+lines[1:]):
+                path.write_text("\n".join(wrong))
+                with self.assertRaises(ValueError):
+                    catalog.summary(path, "qwen4")

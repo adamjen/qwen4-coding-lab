@@ -1,6 +1,6 @@
 # Qwen4 Coding Lab
 
-[Project website](https://aryan0078.github.io/qwen4-coding-lab/) · [Goal tracker](https://github.com/aryan0078/qwen4-coding-lab/issues/18) · [Open tasks](https://aryan0078.github.io/qwen4-coding-lab/#work) · [AI guide](docs/AI_GUIDE.md) · [Credits](CREDITS.md)
+[Project website](https://aryan0078.github.io/qwen4-coding-lab/) · [Goal tracker](https://github.com/aryan0078/qwen4-coding-lab/issues/18) · [Open tasks](https://aryan0078.github.io/qwen4-coding-lab/#work) · [Report a run](docs/REPORTING.md) · [AI guide](docs/AI_GUIDE.md) · [Credits](CREDITS.md)
 
 ## Goal
 
@@ -10,7 +10,15 @@
 2. **Demonstrate improvement.** On fresh tasks, target at least five percentage points above unchanged Unbound, with a paired 95% interval above zero, no track down more than three points by point estimate and no new blocking tool failures.
 3. **Measure the remaining gap.** Reserve a parity claim for a preregistered independent comparison whose entire paired 95% interval lies within ±3 percentage points of Opus on the declared task mix. Recheck the final deployment on consumer GPUs.
 
-**First [Unbound baseline](https://aryan0078.github.io/qwen4-coding-lab/#baseline) · 22 December 2026** — 1/6 tasks passed (16.7%) on core-v1 in 23.6 seconds of parallel inference. Five submissions hit runtime errors. In a separate sample, removing Markdown fences changed 0/6 passes to 4/6 on those same replies. [See both runs and the limitations](docs/results/2026-12-22-unbound/README.md).
+## Latest measured result
+
+[**14/18 passed · 77.8%**](https://aryan0078.github.io/qwen4-coding-lab/#baseline) on core-v2 by [@aryan0078](https://github.com/aryan0078), 22 December 2026. Four slots, 92.3 seconds of inference, one attempt per task. [Full run evidence](reports/aryan0078/20261222-core-v2/README.md) · [Contributor runs](https://aryan0078.github.io/qwen4-coding-lab/#runs)
+
+| Repository logic | Web state | Algorithms | Original six | Harder additions |
+|---|---|---|---|---|
+| 5/6 | 6/6 | 3/6 | 4/6 | 10/12 |
+
+Seventeen of 18 answers used Markdown fences. The same responses scored 0/18 as raw Python. The grader now extracts a single Python block and records both outcomes. The [first strict run](docs/results/2026-12-22-unbound/README.md) stays archived. The model and serving settings were unchanged.
 
 No paired Unbound versus Opus result has been submitted. The [public results panel](https://aryan0078.github.io/qwen4-coding-lab/#scores) separates published stock settings from community runs. Our reference machine has two RTX 3060 GPUs with 12 GiB each, 61 GiB usable system RAM and QEngine v2.4.0 running Unbound v1.4 A-KF at 256K context. Training and new weights remain proposed work.
 
@@ -18,7 +26,7 @@ No paired Unbound versus Opus result has been submitted. The [public results pan
 
 ## Run a coding comparison
 
-The public **core-v1** suite checks six generated Python functions against 31 cases. It is a small development suite, separate from the 24-task study and from private external benchmarks. Run from the cloned repo with Python 3.10+.
+The public **core-v2** suite checks 18 generated Python functions against 189 cases. It is a small development suite, separate from the 24-task study and from private external benchmarks. Run from the cloned repo with Python 3.10+.
 
 ```bash
 python3 -m lab.bench check --with-opus

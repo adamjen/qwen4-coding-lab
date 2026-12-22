@@ -37,7 +37,7 @@ Run untrusted code only in disposable isolated environments with no host credent
 [Project goal](https://github.com/aryan0078/qwen4-coding-lab/issues/18) · [First milestone](https://github.com/aryan0078/qwen4-coding-lab/milestone/1) · [Task board](https://aryan0078.github.io/qwen4-coding-lab/#work) · [AI guide](docs/AI_GUIDE.md)
 
 1. Fork the project on GitHub. Clone **your fork** and start a branch from current main. Replace YOUR-USER and the example issue number below.
-2. Reproduce the issue, add a failing check and make the smallest change that passes it. Avoid unrelated refactors. Keep the six public function tasks separate from the planned 24 development tasks.
+2. Reproduce the issue, add a failing check and make the smallest change that passes it. Avoid unrelated refactors. Keep the 18 public function tasks separate from the planned 24 development tasks.
 3. Run the commands below, inspect the diff and stage only your intended files. Push your branch to your fork and open a PR against this repository's main branch. Include the issue number, evidence and remaining limitations.
 
 ```bash
@@ -54,9 +54,13 @@ git status --short
 
 - For Python function benchmarks, see [the benchmark standard](docs/BENCHMARK.md). For full repository, UI and algorithm projects, use the development layout above.
 - For GPU runs, first post a plan using the [compute template](https://github.com/aryan0078/qwen4-coding-lab/issues/new?template=compute.md). State peak memory per device, precision, seed, shard and spending limit. Wait for a frozen manifest before a coordinated run.
-- For the website, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`. Test desktop and mobile, offline fallback, keyboard navigation and report loading. The board reads open issues labeled “help wanted”. Use one hardware label per issue.
+- For the website, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`. Test desktop and mobile, offline fallback, keyboard navigation and report loading. Run `python3 -m lab.catalog --write` first for the generated run history. The board reads open issues labeled “help wanted”. Use one hardware label per issue.
 - For reviews, check independent evidence, failure handling, paired coverage and unchanged protocol settings. Flag possible licensing or data leakage issues before merging.
 
 ### Credit and review
 
 Credit each contributor by their preferred public name or handle, with consent, and describe what they provided. Cite original publications, model revisions, datasets, software and applicable licenses. Update [CREDITS.md](CREDITS.md) when adding a resource. Explain any AI assistance and what you personally verified. Never imply endorsement or publish private identities. Do not merge a proposed experiment into the measured-results section without a reproducible run and independent review.
+
+## Report the test bench
+
+Use the [reporting standard](docs/REPORTING.md) for every PR, including AI-assisted changes. Name the public author and handle. Say what ran and what did not. One measured run goes in one contributor-owned folder. The Pages workflow builds the searchable index. No shared score file needs editing.

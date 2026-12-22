@@ -1,0 +1,8 @@
+{
+  "name": "aryan0078",
+  "model": "Qwen4-35B-A3B-Unbound v1.4 A-KF",
+  "hardware": "2 × RTX 3060, 12 GiB each",
+  "runtime": "QEngine v2.4.0",
+  "commit": "d0c0811366990b7abe3994cee12bbe37b19e476d",
+  "ai_assistance": "OpenAI Codex authored test fixtures, implemented the runner changes and operated the authorized run on the contributor's hardware."
+}
