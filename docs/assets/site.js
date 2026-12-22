@@ -151,7 +151,7 @@ function displayRuns(){
     config.append(element('b',r.model),element('small',r.hardware));
     const score=element('div','','rscore');
     score.append(element('b',r.passed+'/18 · '+(100*r.passed/18).toFixed(1)+'%'),
-       element('small',r.opus==null?'Unpaired':'Opus '+r.opus+'/18 · gap '+(100*gap(r)/18).toFixed(1)+' pp'));
+       element('small',r.opus==null?'Unpaired':'Opus '+r.opus+'/18 · gap '+(100*gap(r)/18).toFixed(1)+' pp'+(r.opus_via?' · Opus via '+r.opus_via:'')));
     const evidence=element('a','Evidence ','link');
     evidence.href='https://github.com/'+repo+'/tree/main/reports/'+encodeURIComponent(handle.toLowerCase())+'/'+encodeURIComponent(r.id);
     evidence.append($('.small svg').cloneNode(true));
@@ -224,7 +224,7 @@ function showDistance(core,open){
     if(g.pair){
       const d=g.pair.opus-g.pair.passed;
       last.append(d?pct(Math.abs(d),core.tasks)+' pp '+(d>0?'behind':'ahead'):'Same score',
-        element('small',g.pair.passed+' vs '+g.pair.opus+' of '+core.tasks));
+        element('small',g.pair.passed+' vs '+g.pair.opus+' of '+core.tasks+(g.pair.opus_via?' · Opus via '+g.pair.opus_via:'')));
     }else last.textContent='Not measured';
     tr.append(who,cell(g.core,core.tasks),cell(g.open,open.tasks),last);
     return tr;
@@ -232,7 +232,7 @@ function showDistance(core,open){
   const top=rows[0], name=element('strong',top.model);
   if(top.pair){
     const d=top.pair.opus-top.pair.passed;
-    $('#closest').replaceChildren(name,' by '+top.author+' is closest: '+(d?pct(Math.abs(d),core.tasks)+' percentage points '+(d>0?'behind':'ahead of')+' Opus 5.5':'the same score as Opus 5.5')+' on core-v2. This small suite cannot prove parity.');
+    $('#closest').replaceChildren(name,' by '+top.author+' is closest: '+(d?pct(Math.abs(d),core.tasks)+' percentage points '+(d>0?'behind':'ahead of')+' Opus 5.5':'the same score as Opus 5.5')+' on core-v2. '+(top.pair.opus===core.tasks?'Opus solved every task, so the real gap may be larger.':'This small suite cannot prove parity.')+(top.pair.opus_via?' Opus ran through '+top.pair.opus_via+', not the API.':''));
   }else if(top.core){
     $('#closest').replaceChildren(name,' by '+top.author+' leads with '+top.core.passed+' of '+core.tasks+' core-v2 tasks. Its gap to Opus 5.5 is unknown because nobody has run Opus on these tasks yet.');
   }else $('#closest').textContent='No core-v2 runs yet, so the gap to Opus 5.5 is unknown.';

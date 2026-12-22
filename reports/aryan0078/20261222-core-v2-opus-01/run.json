@@ -1,0 +1,13 @@
+{
+  "version": "python-function-v2",
+  "image": "python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+  "max_tokens": 4096,
+  "suite": "core-v2",
+  "extraction": "single-python-fence-v1",
+  "digest": "1aec42e44464c643256d7ecc567c100fe31f5a655144fffaafb5afb0fd30cef9",
+  "author": "@aryan0078",
+  "utc": "2026-12-22T14:04:33.828979+00:00",
+  "candidate": "qwen4",
+  "reference": "claude-opus-5-5",
+  "task_count": 18
+}

@@ -1,0 +1,48 @@
+{
+  "version": "python-function-v2",
+  "image": "python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+  "max_tokens": 4096,
+  "suite": "core-v2",
+  "extraction": "single-python-fence-v1",
+  "digest": "1aec42e44464c643256d7ecc567c100fe31f5a655144fffaafb5afb0fd30cef9",
+  "author": "@aryan0078",
+  "utc": "2026-12-22T14:04:33.828979+00:00",
+  "candidate": "qwen4",
+  "reference": "claude-opus-5-5",
+  "task_count": 18,
+  "comparison": {
+    "tracks": {
+      "repo": {
+        "base_pct": 100.0,
+        "candidate_pct": 66.66666666666667,
+        "tasks": 6,
+        "families": 6
+      },
+      "web": {
+        "base_pct": 100.0,
+        "candidate_pct": 100.0,
+        "tasks": 6,
+        "families": 6
+      },
+      "algo": {
+        "base_pct": 100.0,
+        "candidate_pct": 83.33333333333333,
+        "tasks": 6,
+        "families": 6
+      }
+    },
+    "base_pct": 100.0,
+    "candidate_pct": 83.33333333333333,
+    "delta_points": -16.66666666666667,
+    "wins": 0,
+    "losses": 3,
+    "ties": 15,
+    "paired_95pct_delta_points": [
+      -33.33333333333333,
+      0.0
+    ],
+    "draws": 10000,
+    "seed": 42,
+    "warning": "Few families. Interval is exploratory."
+  }
+}
