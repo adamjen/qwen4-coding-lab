@@ -1,6 +1,6 @@
 # Qwen4 Coding Lab
 
-[Project website](https://aryan0078.github.io/qwen4-coding-lab/) · [Goal tracker](https://github.com/aryan0078/qwen4-coding-lab/issues/18) · [Open tasks](https://aryan0078.github.io/qwen4-coding-lab/#work) · [Report a run](docs/REPORTING.md) · [AI guide](docs/AI_GUIDE.md) · [Credits](CREDITS.md)
+[Project website](https://aryan0078.github.io/qwen4-coding-lab/) · [Goal tracker](https://github.com/aryan0078/qwen4-coding-lab/issues/18) · [Open tasks](https://aryan0078.github.io/qwen4-coding-lab/#work) · [Report a run](docs/REPORTING.md) · [Colab guide](docs/COLAB.md) · [AI guide](docs/AI_GUIDE.md) · [Credits](CREDITS.md)
 
 [![Sponsor](docs/assets/sponsor.svg)](https://github.com/sponsors/aryan0078?frequency=recurring) [![Buy me a coffee](docs/assets/coffee.svg)](https://github.com/sponsors/aryan0078?frequency=one-time)
 
@@ -79,6 +79,8 @@ python3 -m lab smoke --base-url http://127.0.0.1:8000/v1 --model qwen4
 ```
 
 This sends six short public code-reading prompts, with up to 1,024 generated tokens each. It prints per-prompt timing and exact JSON checks. It never runs returned code. Treat failures as a signal to check formatting, reasoning budgets and the endpoint. These public probes do not measure coding ability.
+
+**No local setup?** [Open the notebook in Google Colab](https://colab.research.google.com/github/aryan0078/qwen4-coding-lab/blob/main/notebooks/qwen4_lab.ipynb) and choose **Runtime → Run all**. On a free CPU runtime it runs the checks and a gradient check on a tiny random model. GPU steps are opt-in. [Requirements and data rules](docs/COLAB.md)
 
 ## Where we need help
 
