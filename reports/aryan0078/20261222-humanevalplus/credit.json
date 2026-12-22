@@ -1,0 +1,8 @@
+{
+  "name": "aryan0078",
+  "model": "Qwen4-35B-A3B-Unbound v1.4 A-KF",
+  "hardware": "2 × RTX 3060, 12 GiB each",
+  "runtime": "QEngine v2.4.0",
+  "commit": "6a7eb69096d93794a8bd899499c8b20686af7e1d",
+  "ai_assistance": "Claude Code wrote the test suite, operated the run on the contributor's hardware and wrote this report."
+}

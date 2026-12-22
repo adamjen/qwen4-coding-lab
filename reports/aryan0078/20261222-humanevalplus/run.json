@@ -1,0 +1,20 @@
+{
+  "version": "open-tests-v1",
+  "suite": "humanevalplus",
+  "dataset": "evalplus/humanevalplus",
+  "revision": "d32357cf319e50e9c8d8dab5ea876c72b0fd321b",
+  "dataset_sha256": "908377f1daf28dcb36846db73a5662b2e05a9907407c2696c89ad9d3b0b04492",
+  "image": "python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+  "max_tokens": 4096,
+  "extraction": "single-python-fence-v1",
+  "digest": "4058b061bd8ba828d1a63c8e4856f6910a6037b2968e8835f5cac43215c95110",
+  "author": "@aryan0078",
+  "utc": "2026-12-22T13:35:30.650073+00:00",
+  "candidate": "qwen4",
+  "task_count": 164,
+  "workers": 4,
+  "inference_wall_seconds": 213.615,
+  "harness_commit": "6a7eb69096d93794a8bd899499c8b20686af7e1d",
+  "harness_clean": true,
+  "reasoning": "default"
+}
