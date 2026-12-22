@@ -2,6 +2,12 @@
 
 Use the editor or assistant you prefer. You remain responsible for the code, licenses, claimed measurements and limits. Read [AGENTS.md](../AGENTS.md) and the [contribution guide](../CONTRIBUTING.md) first.
 
+## Keep the holdout outside AI tools
+
+Follow the [data rules](DATA.md). Give an assistant a clean public clone and public or synthetic examples only. Do not grant it access to the custodian machine, private storage, retrieval indexes or private logs. Never ask an agent to construct a real holdout, inspect a private record, summarize its failure or compare a proposed patch against it. Use the synthetic regression tests instead.
+
+> Read AGENTS.md and docs/DATA.md. Check public development provenance and the staged Git index. Run the public partition check, catalog validator and unit tests. Never run a vault command or read private files. If anything looks private, stop without quoting or identifying it. Report synthetic checks separately from an independent offline audit. Do not publish.
+
 ## A first contribution
 
 1. Pick a small [first issue](https://github.com/aryan0078/qwen4-coding-lab/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). Check the thread and claim a specific piece. Use a branch on your fork.
@@ -21,11 +27,11 @@ Use the editor or assistant you prefer. You remain responsible for the code, lic
 
 **Check a result**
 
-> Work offline on sanitized paired rows. Check task coverage against the manifest, matching protocols and unchanged timeouts. Recompute the difference, then identify the biggest uncertainty. Never infer a missing measurement or use an example as experimental evidence.
+> Work offline on sanitized public development rows only. Check task coverage against the manifest, matching protocols and unchanged timeouts. Recompute the difference, then identify the biggest uncertainty. Never infer a missing measurement or use an example as experimental evidence.
 
 **Review before opening a PR**
 
-> Inspect the staged diff for unrelated edits, leaked identifiers, test weakening, dependency changes, AI-generated citations and unverified claims. Report findings with file names. Do not publish or modify anything.
+> Inspect the staged diff for unrelated edits, leaked identifiers, test weakening, dependency changes, AI-generated citations and unverified claims. Report findings with public file names only. Stop without naming suspected private material. Do not publish or modify anything.
 
 ## Evidence and boundaries
 

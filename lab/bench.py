@@ -37,6 +37,22 @@ def canonical(x):
     return json.dumps(x, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
+def public_tasks(folder):
+    """Reject non-public inputs before processing or sending any prompts."""
+    from .public_guard import check_content, check_path
+
+    base = CURRENT.parent
+    if (base.is_symlink() or folder.is_symlink() or folder.resolve().parent != base
+            or not re.fullmatch(r"[a-z][a-z0-9-]*-v[1-9][0-9]*", folder.name)):
+        raise ValueError("Only versioned public benchmarks inside benchmarks/ are allowed")
+    for file in folder.iterdir():
+        if file.is_symlink() or not file.is_file() or file.suffix != ".json" or file.stat().st_nlink != 1:
+            raise ValueError("Unsupported public suite entry")
+        check_path(folder.name + "/" + file.name, "100644")
+        check_content(file.name, file.read_bytes())
+    return validate(folder)
+
+
 def validate(folder):
     tasks = []
     families = set()
@@ -280,7 +296,7 @@ def main():
     if not 256 <= args.max_tokens <= 16384:
         p.error("Set a shared output cap between 256 and 16384")
     try:
-        tasks = validate(args.suite)
+        tasks = public_tasks(args.suite)
         protocol = make_protocol(tasks, args.suite.name, args.max_tokens)
         print(len(tasks), "tasks;", len(tasks) if args.with_opus else 0,
               "Opus calls if run;", args.max_tokens, "tokens per call;", protocol["digest"])

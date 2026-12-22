@@ -2,6 +2,10 @@
 
 For the live 18-task Python function suite, see [the automated benchmark](BENCHMARK.md). This document covers the separate 24-task development study, which is being designed. The repository currently provides endpoint checks, a metadata planner and a paired scoring tool. It does not yet execute or grade arbitrary patches. The task harness must produce the decisions below.
 
+## Data boundaries
+
+Follow the [data separation protocol](DATA.md) before collecting data. Public commands accept versioned development suites under `benchmarks/` only. Keep repair examples and all related families out of evaluation. Only the independent offline custodian can freeze and check the pools. Keep private manifests, commands with private paths, task-level details and hashes offline. Public reporting instructions apply only to development runs.
+
 ## Freeze a run before collecting outputs
 
 Copy [the run template](../examples/run-template.json) into an ignored directory. Replace every placeholder. Agree on a protocol ID tied to a frozen manifest of task IDs, families, environment digests, tool definitions, agent commit, prompt, grader and common limits. Record model-specific differences explicitly. Never include API keys, hostnames or private paths.
@@ -32,4 +36,4 @@ For each track compute the fraction of solved tasks. Average these three fractio
 
 ## Result report
 
-Use the GitHub experiment issue template. Include the exact frozen run manifest, comparison command, paired coverage, per-track rates, wins/losses/ties, uncertainty, median latency, generated tokens, GPU-hours, cost, failure counts and deviations. Include the deployment check when applicable. Label synthetic, exploratory, replicated and confirmatory results clearly. Preserve null results. An independent reviewer should be able to reproduce a public development run without contacting you for undisclosed parameters.
+For public development runs use the GitHub experiment issue template. Include the exact frozen run manifest, comparison command, paired coverage, per-track rates, wins/losses/ties, uncertainty, median latency, generated tokens, GPU-hours, cost, failure counts and deviations. Include the deployment check when applicable. Label synthetic, exploratory, replicated and confirmatory results clearly. Preserve null results. An independent reviewer should be able to reproduce a public development run without contacting you for undisclosed parameters.

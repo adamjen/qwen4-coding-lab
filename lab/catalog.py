@@ -7,8 +7,8 @@ import re
 from . import bench, compare
 
 ROOT = Path(__file__).resolve().parents[1]
-TASKS = {t["id"]: t for t in bench.validate(bench.CURRENT)}
-ORIGINAL = {t["id"] for t in bench.validate(bench.SUITE)}
+TASKS = {t["id"]: t for t in bench.public_tasks(bench.CURRENT)}
+ORIGINAL = {t["id"] for t in bench.public_tasks(bench.SUITE)}
 DIGEST = bench.make_protocol(list(TASKS.values()), bench.CURRENT.name)["digest"]
 STATES = {"pass", "wrong", "truncated", "invalid_submission", "invalid_output",
           "runtime_error", "timeout"}
@@ -26,6 +26,11 @@ def summary(file, model):
     ids = set()
     for key, row in rows.items():
         task = TASKS[key]
+        standard = {"task", "family", "track", "model", "protocol", "outcome",
+                    "passed", "seconds", "strict_outcome", "format", "finish",
+                    "returned_model", "input_tokens", "output_tokens"}
+        require(set(row) in (standard, standard | {"answer_sha256", "cases"}),
+                "Unexpected public result fields")
         require(row["protocol"] == DIGEST and row["model"] == model, "Wrong model or protocol")
         require(all(row[k] == task[k] for k in ("track", "family")), "Task metadata mismatch")
         require(row["outcome"] in STATES and row["passed"] == (row["outcome"] == "pass"),
@@ -51,6 +56,10 @@ def summary(file, model):
 def entry(folder):
     run = json.loads((folder / "run.json").read_text())
     info = json.loads((folder / "credit.json").read_text())
+    fields = {"version", "suite", "image", "max_tokens", "extraction", "digest", "author",
+              "utc", "candidate", "reference", "task_count"}
+    require(set(run) == (fields if run.get("reference") else
+                         fields | {"workers", "inference_wall_seconds"}), "Unexpected run fields")
     author = bench.public_author(run["author"])
     require(folder.parent.name == author[1:].lower(), "Folder must match the credited account")
     require(re.fullmatch("[a-z0-9][a-z0-9-]{1,79}", folder.name), "Invalid run ID")

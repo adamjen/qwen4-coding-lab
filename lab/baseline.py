@@ -45,7 +45,7 @@ def main():
     if os.getenv("LAB_API_KEY") and url.scheme != "https" and url.hostname not in (
             "localhost", "127.0.0.1", "::1"):
         parser.error("Use HTTPS or loopback with credentials")
-    tasks = bench.validate(args.suite)
+    tasks = bench.public_tasks(args.suite)
     protocol = bench.make_protocol(tasks, args.suite.name, args.max_tokens)
     args.out.mkdir(parents=True, exist_ok=False)
     bench.preflight(tasks)

@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/lab.css?v=3">
-<script src="assets/work.js" defer></script><script src="assets/site.js?v=2" defer></script><script src="assets/knot.js" defer></script>
+<script src="assets/work.js" defer></script><script src="assets/site.js?v=3" defer></script><script src="assets/knot.js" defer></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -80,7 +80,7 @@
 </section>
 <section id="runs" class="wrap">
 <div class="row"><h2>Contributor runs</h2><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/docs/REPORTING.md">Report a run <svg><use href="#out"/></svg></a></div>
-<p class="footnote">Core-v2 · One attempt per task · 4,096 tokens · Each result links to its author and evidence.</p>
+<p class="footnote">Public development · Core-v2 · One attempt per task · 4,096 tokens · Each result links to its author and evidence.</p>
 <div class="tools">
 <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="runQuery" type="search" placeholder="Author, model or hardware" aria-label="Search contributor runs"></label>
 <label class="sort">Sort <select id="runSort"><option value="recent">Newest</option><option value="score">Most solved</option><option value="author">Author A–Z</option><option value="gap">Closest to Opus · paired only</option></select></label>
@@ -155,7 +155,7 @@ python3 -m lab.bench check --with-opus</pre>
 <article><div class="eyebrow">02 / Recovery</div><h3>Learn from failed edits</h3><p>Replay two continuations from the same mistake. Test whether verified repairs teach better decisions than ordinary examples.</p><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/issues/5">Study recovery <svg><use href="#out"/></svg></a></article>
 <article><div class="eyebrow">03 / Memory</div><h3>Test the memory reader</h3><p>Compare a small adapter on Qwen4’s n-gram reader with equally sized attention updates and a shuffled lookup control.</p><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/docs/PLAN.md">Read the full plan <svg><use href="#out"/></svg></a></article>
 </div></div></section>
-<section class="wrap split" id="ai"><div><div class="eyebrow">Contributor tools</div><h2>Work with AI</h2><p>Give a coding assistant one focused task. Keep secrets, sealed evaluations and private data out of the prompt. Review every change before submitting.</p><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/docs/AI_GUIDE.md">Read the AI guide <svg><use href="#out"/></svg></a></div>
+<section class="wrap split" id="ai"><div><div class="eyebrow">Contributor tools</div><h2>Work with AI</h2><p>Give a coding assistant one focused task. Work only with public or synthetic data. Keep the holdout offline. Review every change before submitting.</p><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/docs/AI_GUIDE.md">Read the AI guide <svg><use href="#out"/></svg></a><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/docs/DATA.md">How we protect unseen tasks <svg><use href="#out"/></svg></a></div>
 <div class="prompt"><div class="termhead"><select aria-label="Choose a prompt" id="promptChoice"><option>Plan an issue</option><option>Build a benchmark</option><option>Review my changes</option><option>Report a test bench</option></select><button class="copier" data-target="prompt"><svg><use href="#copy"/></svg> Copy</button></div><p id="prompt"></p></div></section>
 <section class="band" id="credits"><div class="wrap"><div class="row"><h2>Credits</h2><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/CREDITS.md">All sources &amp; licenses <svg><use href="#out"/></svg></a></div>
 <p class="creditline">An independent project by <a href="https://github.com/aryan0078">aryan0078</a> and <a href="https://github.com/aryan0078/qwen4-coding-lab/graphs/contributors">the community</a>.</p>

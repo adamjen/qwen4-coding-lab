@@ -1,5 +1,12 @@
 ## What changed and why?
 
+## Data separation
+- [ ] Used only public development material or synthetic fixtures and reviewed source families
+- [ ] Checked staged files and outgoing history with the local hooks in docs/DATA.md
+- [ ] Ran `python3 -m lab.partitions public` and `python3 -m lab.catalog`
+- [ ] Included no private samples, manifests, hashes, identifiers, logs, paths or per-task results
+- Independent offline audit status, if authorized, or unavailable
+
 ## Evidence
 - [ ] Ran the relevant checks and included commands and outcomes
 - [ ] Documented sources, licenses, limitations and any protocol deviations
@@ -18,5 +25,5 @@ For task PRs, show the starter failing and the reference passing. For experiment
 - Public author name and @handle, AI role, separate task and reviewer credits
 - Git commit, commands, test outcomes, failures and skipped checks
 - Live benchmark or reason skipped
-- For measured runs, link the report folder and give suite, digest, GPU, engine, generation cap, concurrency, all outcomes, strict audit, timing and aborts
+- For public development runs, link the report folder and give suite, digest, GPU, engine, generation cap, concurrency, all outcomes, strict audit, timing and aborts
 - [ ] Checked attribution, provenance and privacy against docs/REPORTING.md

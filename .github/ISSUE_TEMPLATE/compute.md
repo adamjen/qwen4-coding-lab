@@ -10,4 +10,4 @@ title: "[Compute] "
 - Preferred shard or replication seed
 - Expected output and timing
 
-Please keep your machines private. Never provide access details, credentials or billing information.
+Read docs/DATA.md. Volunteers never receive private evaluation tasks. Use only custodian-cleared training exports for approved training. Please keep your machines private. Never provide access details, credentials or billing information.

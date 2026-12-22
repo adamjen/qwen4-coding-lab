@@ -8,6 +8,10 @@ At a fixed inference budget, can a model learn to recover from a plausible but w
 
 The first deliverable is a baseline that two independent contributors can reproduce. No projected score or schedule is treated as a result.
 
+## Data boundaries
+
+Follow the [data separation protocol](DATA.md) before collecting data. Public commands accept versioned development suites under `benchmarks/` only. Keep repair examples and all related families out of evaluation. Only the independent offline custodian can freeze and check the pools. Keep private manifests, commands with private paths, task-level details and hashes offline. Public reporting instructions apply only to development runs.
+
 ## 0 · Freeze the comparison
 
 Start with 24 development tasks. These diagnose failures and help estimate runtime. They cannot demonstrate parity.
@@ -28,7 +32,7 @@ Compare stock and Unbound at the same precision first. Measure the change from U
 
 **Hypothesis H1.** At equal training compute and supervised tokens, learning from verified recovery steps outperforms learning only from ordinary successful demonstrations.
 
-1. Build an initial training pool of 300 separate problems, 100 per track. Log provenance, license, family and generation recipe. Keep teacher use within applicable permissions.
+1. After the custodian verifies the split, use the checked training export with a target of 300 separate problems, 100 per track. Log provenance, license, family and generation recipe. Keep teacher use within applicable permissions.
 2. At a reproducible failure, snapshot workspace, visible tool history and remaining budget. Fork two continuations. Try one independently sampled alternative decision or a permitted teacher demonstration. Keep tool access and remaining budget equal.
 3. Replay successful branches from clean state. Check edge cases and regressions. Reject test edits that weaken checks, hardcoded outputs, hidden information and irreproducible fixes. Repeat promising forks under multiple seeds. A single lucky completion does not identify the causal action.
 4. Train only on verified next actions. Include the visible failure as context. Mask failed actions, user text and tool output from the training loss. Exclude private reasoning, private grader output and hidden tests.

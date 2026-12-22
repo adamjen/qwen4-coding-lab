@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 -I -S "$(dirname "$0")/qcl-public-guard.py" staged

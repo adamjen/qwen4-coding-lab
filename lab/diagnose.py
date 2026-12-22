@@ -33,7 +33,7 @@ def main():
     if (url.scheme not in ("http", "https") or url.hostname not in ("localhost", "127.0.0.1", "::1")
             or url.username is not None or url.query or url.fragment):
         parser.error("This diagnostic requires a local loopback endpoint")
-    tasks = bench.validate(bench.SUITE)
+    tasks = bench.public_tasks(bench.SUITE)
     args.out.mkdir(parents=True, exist_ok=False)
     bench.preflight(tasks)
     utc, wall, answers = baseline.measure(tasks, args)

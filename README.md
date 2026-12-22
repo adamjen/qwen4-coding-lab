@@ -14,6 +14,10 @@ Stripe checkout is currently unavailable. You can still [contribute a benchmark 
 2. **Demonstrate improvement.** On fresh tasks, target at least five percentage points above unchanged Unbound, with a paired 95% interval above zero, no track down more than three points by point estimate and no new blocking tool failures.
 3. **Measure the remaining gap.** Reserve a parity claim for a preregistered independent comparison whose entire paired 95% interval lies within ±3 percentage points of Opus on the declared task mix. Recheck the final deployment on consumer GPUs.
 
+## How we protect unseen tasks
+
+All public scores are development results. The [data separation protocol](docs/DATA.md) keeps training examples, development fixtures and final evaluation families separate. Install the local publication checks before contributing. The offline custodian checks provenance and near-duplicates, freezes the pools and releases only verified training data. The public tests use synthetic records. No private holdout result is available.
+
 ## Latest measured result
 
 [**14/18 passed · 77.8%**](https://aryan0078.github.io/qwen4-coding-lab/#baseline) on core-v2 by [@aryan0078](https://github.com/aryan0078), 22 December 2026. Four slots, 92.3 seconds of inference, one attempt per task. [Full run evidence](reports/aryan0078/20261222-core-v2/README.md) · [Contributor runs](https://aryan0078.github.io/qwen4-coding-lab/#runs)

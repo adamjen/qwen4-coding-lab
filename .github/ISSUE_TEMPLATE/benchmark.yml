@@ -1,5 +1,5 @@
 name: Test bench report
-description: Submit a complete candidate-only or paired run for review.
+description: Public core-v2 runs only. Never submit private task data, IDs, paths, hashes or results.
 title: "[Result] "
 labels: ["evaluation"]
 body:
@@ -43,6 +43,8 @@ body:
     attributes:
       label: Comparison safeguards
       options:
+        - label: This is public core-v2 evidence and excludes private evaluation material and derivatives.
+          required: true
         - label: I included all tasks, timeouts and failures, and did not tune on this run's answers.
           required: true
         - label: I removed private details and have permission to share the evidence.

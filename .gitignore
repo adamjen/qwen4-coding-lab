@@ -14,3 +14,20 @@ checkpoints/
 *.bin
 *.log
 docs/board.json
+
+# Defense in depth. Offline records must never enter a checkout.
+.qcl-*
+**/private/
+**/holdout/
+**/sealed/
+**/vault/
+**/train/
+**/training/
+**/datasets/
+*.private.*
+*.holdout.*
+*.sealed.*
+*.parquet
+*.arrow
+*.jsonl.gz
+/_site/

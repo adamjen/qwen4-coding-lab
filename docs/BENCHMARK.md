@@ -6,6 +6,10 @@
 
 **Versions.** Use `--suite benchmarks/core-v1` to reproduce the archived six-task raw Python protocol. The historical [first run](results/2026-12-22-unbound/README.md) stays separate. Default commands use core-v2. The digest changes with version, suite, cases or output cap.
 
+## Data boundaries
+
+Follow the [data separation protocol](DATA.md) before collecting data. Public commands accept versioned development suites under `benchmarks/` only. Keep repair examples and all related families out of evaluation. Only the independent offline custodian can freeze and check the pools. Keep private manifests, commands with private paths, task-level details and hashes offline. Public reporting instructions apply only to development runs.
+
 ## Preview and verify
 
 Use Python 3.10+ and Docker with Linux containers on an isolated, disposable worker. Review task sources before running them. Run from the repository root. The first command validates the suite and prints the call count and protocol digest without contacting any model.

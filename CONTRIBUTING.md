@@ -2,6 +2,12 @@
 
 Start with [open issues](https://github.com/aryan0078/qwen4-coding-lab/issues). Anyone can propose an experiment, review a design, contribute an original development task or run an agreed workload. You control your hardware and spending.
 
+## Protect the evaluation before you start
+
+Read the [data separation and incident procedure](docs/DATA.md). Keep all private material out of Git, including forks and ignored folders. Work with public or synthetic data only. Install the reviewed hooks as described below before staging your first change. CI runs after the upload and cannot undo a leak.
+
+Keep an upstream repository, its forks, template variants and related tasks in one partition. Never train on public development questions, failed submissions, solutions or their derivatives. The independent custodian alone releases checked training records. Only use that export for authorized training. Never ask for or send an example from the private evaluation pool. Report suspected overlap privately without posting a sample.
+
 ## Claim a small piece
 
 Comment on the relevant issue before a large job. Include the experiment ID, proposed shard or task family, model revision, hardware class, approximate GPU-hour cap and what you can return. Check existing claims first. If plans change, release the shard in the same thread. Replications are welcome when labeled as such.
@@ -14,7 +20,7 @@ A large GPU is useful for matched BF16 runs and long-context profiling. Multiple
 
 ## Contribute an evaluation task
 
-Use one original task per PR under `tasks/dev/<track>/<task-id>/`. Track names are `repo`, `web` and `algo`.
+For a public project task, include a UTF-8 `brief.txt` and a reviewed `provenance.json` matching [the public schema](docs/DATA.md). Use one original task per PR under `tasks/dev/<track>/<task-id>/`. Track names are `repo`, `web` and `algo`.
 
 - Include a precise user-facing brief, starter files or a pinned licensed source, environment recipe, documented public checks and an independently verified reference solution.
 - Provide separate development grading checks. Show a clean starter failing the intended behavior and a clean reference passing it. Include an edge case that a plausible shortcut misses.
@@ -43,10 +49,16 @@ Run untrusted code only in disposable isolated environments with no host credent
 ```bash
 git clone https://github.com/YOUR-USER/qwen4-coding-lab.git
 cd qwen4-coding-lab
+# Review lab/public_guard.py and .githooks/ before installing in this clone
+python3 -I -S lab/public_guard.py install
 git switch -c issue-11-family-tests
+python3 -m lab.partitions public
+python3 -m lab.catalog
 python3 -m unittest discover -s tests -v
 python3 -m lab.bench check
 git diff --check
+# After staging only reviewed public files
+python3 -I -S lab/public_guard.py staged
 git status --short
 ```
 
@@ -55,7 +67,7 @@ git status --short
 - For Python function benchmarks, see [the benchmark standard](docs/BENCHMARK.md). For full repository, UI and algorithm projects, use the development layout above.
 - For GPU runs, first post a plan using the [compute template](https://github.com/aryan0078/qwen4-coding-lab/issues/new?template=compute.md). State peak memory per device, precision, seed, shard and spending limit. Wait for a frozen manifest before a coordinated run.
 - For the website, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`. Test desktop and mobile, offline fallback, keyboard navigation and report loading. Run `python3 -m lab.catalog --write` first for the generated run history. The board reads open issues labeled “help wanted”. Use one hardware label per issue.
-- For reviews, check independent evidence, failure handling, paired coverage and unchanged protocol settings. Flag possible licensing or data leakage issues before merging.
+- For reviews, require the **Public data checks** job, verify the declared source lineage and inspect for derivatives. Reviewers must check independent evidence, failure handling, paired coverage and unchanged protocol settings. Flag possible licensing or data leakage issues before merging.
 
 ### Credit and review
 

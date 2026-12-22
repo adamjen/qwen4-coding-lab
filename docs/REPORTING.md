@@ -2,6 +2,10 @@
 
 Every contributor, including one working with AI, should leave enough evidence for another person to repeat the work. Use a public handle if you prefer. The project credits the operator, task authors, reviewers and AI tools separately. Never obtain a display name from a local path, API credential or private chat.
 
+## Public reports only
+
+[Data boundaries](DATA.md) take precedence over every evidence request below. Never submit a private result folder, split manifest, hash, private path, task ID or per-task outcome. The board accepts public core-v2 runs only. Record the public file guard, development validation and independent audit status separately. Only the custodian can authorize a non-identifying aggregate statement outside this board.
+
 ## A report for every change
 
 Copy this into the PR or handoff. When you only ran unit tests, write **Model benchmark not run** and say why. No GPU or paid call is required for documentation, review or unit tests.
@@ -12,6 +16,7 @@ Author and GitHub handle
 Task authors, reviewers and compute credits (with permission)
 AI assistance and independent checks
 Git commit and commands
+Public file and data checks, independent audit status or unavailable
 Unit tests, reference verification and failures
 Live benchmark or reason skipped
 Suite, digest, model revision, precision, runtime and hardware
