@@ -1,0 +1,81 @@
+{
+  "id": "cyclic-spacing",
+  "track": "algo",
+  "family": "cyclic-spacing",
+  "author": "Qwen4 Coding Lab contributors",
+  "license": "Apache-2.0",
+  "origin": "Original public development exercise, AI-assisted",
+  "prompt": "Input is [n, blocked, k]. Positions 0 through n-1 form a circle. Return the largest number of distinct unblocked positions you can select such that every pair has circular distance at least k. Distance is the shorter arc length. n is 1..16, k is 1..n. A single selected position is always valid.",
+  "reference": "def solve(data):\n    from itertools import combinations\n    n, blocked, k = data\n    free = sorted(set(range(n)) - set(blocked))\n    for size in range(len(free),1,-1):\n        for s in combinations(free,size):\n            if all(b-a >= k for a,b in zip(s,s[1:]+(s[0]+n,))):\n                return size\n    return int(bool(free))",
+  "cases": [
+    {
+      "input": [
+        1,
+        [
+          0
+        ],
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        8,
+        [
+          1,
+          4,
+          7
+        ],
+        3
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        7,
+        [],
+        3
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        6,
+        [
+          2,
+          3
+        ],
+        1
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        6,
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        2
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        9,
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        8
+      ],
+      "expected": 1
+    }
+  ]
+}

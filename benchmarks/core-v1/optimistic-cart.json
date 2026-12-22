@@ -1,0 +1,122 @@
+{
+  "id": "optimistic-cart",
+  "track": "web",
+  "family": "optimistic-cart",
+  "author": "Qwen4 Coding Lab contributors",
+  "license": "Apache-2.0",
+  "origin": "Original public development exercise, AI-assisted",
+  "prompt": "A shopping cart starts at quantity zero. Input is a chronological list of events. ['edit', id, delta] immediately adds a signed integer delta. ['fail', id] reverses just that pending edit. ['ok', id] keeps its change permanently. IDs are unique strings for edits. Ignore unknown and already settled replies. Return the displayed quantity after EACH event, clamped to a minimum of zero for display only.",
+  "reference": "def solve(data):\n    total = 0\n    pending = {}\n    out = []\n    for kind, key, *args in data:\n        if kind == 'edit':\n            pending[key] = args[0]\n            total += args[0]\n        elif kind == 'fail':\n            total -= pending.pop(key,0)\n        else:\n            pending.pop(key,None)\n        out.append(max(0,total))\n    return out",
+  "cases": [
+    {
+      "input": [],
+      "expected": []
+    },
+    {
+      "input": [
+        [
+          "edit",
+          "a",
+          5
+        ],
+        [
+          "edit",
+          "b",
+          -3
+        ],
+        [
+          "fail",
+          "a"
+        ],
+        [
+          "edit",
+          "c",
+          2
+        ],
+        [
+          "fail",
+          "b"
+        ]
+      ],
+      "expected": [
+        5,
+        2,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          "ok",
+          "a"
+        ],
+        [
+          "edit",
+          "a",
+          2
+        ],
+        [
+          "ok",
+          "a"
+        ],
+        [
+          "fail",
+          "a"
+        ]
+      ],
+      "expected": [
+        0,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          "edit",
+          "k",
+          1
+        ],
+        [
+          "fail",
+          "k"
+        ],
+        [
+          "fail",
+          "k"
+        ]
+      ],
+      "expected": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "input": [
+        [
+          "edit",
+          "x",
+          -2
+        ],
+        [
+          "edit",
+          "y",
+          1
+        ],
+        [
+          "fail",
+          "x"
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}

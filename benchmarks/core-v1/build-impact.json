@@ -1,0 +1,108 @@
+{
+  "id": "build-impact",
+  "track": "repo",
+  "family": "build-impact",
+  "author": "Qwen4 Coding Lab contributors",
+  "license": "Apache-2.0",
+  "origin": "Original public development exercise, AI-assisted",
+  "prompt": "Input is [deps, changed]. deps maps each build target to an array of target names it requires. The graph is acyclic and complete. Return the changed targets and their transitive dependents in rebuild order. Repeatedly choose the lexicographically smallest eligible target. Dependencies outside the affected set are already built. Ignore unknown changes.",
+  "reference": "def solve(data):\n    deps, changes = data\n    todo = set(deps).intersection(changes)\n    while True:\n        more = {k for k in deps if todo.intersection(deps[k])}\n        if more <= todo: break\n        todo |= more\n    result = []\n    while todo:\n        key = min(k for k in todo if not todo.intersection(deps[k]))\n        todo.remove(key)\n        result.append(key)\n    return result",
+  "cases": [
+    {
+      "input": [
+        {},
+        [
+          "a"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        {
+          "a": [
+            "z"
+          ],
+          "z": [],
+          "b": []
+        },
+        [
+          "z",
+          "b"
+        ]
+      ],
+      "expected": [
+        "b",
+        "z",
+        "a"
+      ]
+    },
+    {
+      "input": [
+        {
+          "a": [
+            "b"
+          ],
+          "b": [],
+          "d": [
+            "a"
+          ]
+        },
+        [
+          "a",
+          "x",
+          "a"
+        ]
+      ],
+      "expected": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "input": [
+        {
+          "a": [
+            "c"
+          ],
+          "b": [],
+          "c": [],
+          "d": [
+            "a",
+            "b"
+          ]
+        },
+        [
+          "c",
+          "b"
+        ]
+      ],
+      "expected": [
+        "b",
+        "c",
+        "a",
+        "d"
+      ]
+    },
+    {
+      "input": [
+        {
+          "b": [],
+          "c": [],
+          "a": [
+            "b"
+          ]
+        },
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "expected": [
+        "b",
+        "a",
+        "c"
+      ]
+    }
+  ]
+}

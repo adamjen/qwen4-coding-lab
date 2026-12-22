@@ -1,0 +1,75 @@
+{
+  "id": "route-match",
+  "track": "web",
+  "family": "route-match",
+  "author": "Qwen4 Coding Lab contributors",
+  "license": "Apache-2.0",
+  "origin": "Original public development exercise, AI-assisted",
+  "prompt": "Input is [patterns, path]. Each path or pattern is slash-separated and starts with /. Ignore query strings in path and empty slash segments. A pattern segment beginning with : captures one segment by name. Other segments match literally. Return [index, captures] for a full match with the most literal segments, breaking ties by earliest zero-based index. Return null if none match. No percent decoding. Parameter names are unique in a pattern.",
+  "reference": "def solve(data):\n    patterns, path = data\n    parts = lambda x: [s for s in x.split('/') if s]\n    p = parts(path.split('?')[0])\n    best = None\n    for i, pattern in enumerate(patterns):\n        q = parts(pattern)\n        if len(p) != len(q): continue\n        if any(not a.startswith(':') and a != b for a,b in zip(q,p)): continue\n        args = {a[1:]: b for a,b in zip(q,p) if a.startswith(':')}\n        if best is None or len(args) < len(best[1]):\n            best = [i,args]\n    return best",
+  "cases": [
+    {
+      "input": [
+        [
+          "/"
+        ],
+        "/?q=x"
+      ],
+      "expected": [
+        0,
+        {}
+      ]
+    },
+    {
+      "input": [
+        [
+          "/:id",
+          "/new"
+        ],
+        "/new/"
+      ],
+      "expected": [
+        1,
+        {}
+      ]
+    },
+    {
+      "input": [
+        [
+          "/:x/b",
+          "/a/:y"
+        ],
+        "/a//b?q=2"
+      ],
+      "expected": [
+        0,
+        {
+          "x": "a"
+        }
+      ]
+    },
+    {
+      "input": [
+        [
+          "/a/:id"
+        ],
+        "/a"
+      ],
+      "expected": null
+    },
+    {
+      "input": [
+        [
+          "/x/:id"
+        ],
+        "/x/ab%20c"
+      ],
+      "expected": [
+        0,
+        {
+          "id": "ab%20c"
+        }
+      ]
+    }
+  ]
+}
