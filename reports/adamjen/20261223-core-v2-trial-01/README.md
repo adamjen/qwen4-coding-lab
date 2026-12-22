@@ -48,3 +48,11 @@ Requires Docker (`python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8
 ## Credits
 
 Suite, tasks and grader: @aryan0078 and task authors (see CREDITS.md). Report prepared with AI assistance as disclosed in credit.json.
+
+## Maintainer notes
+
+Added by @aryan0078 on 2026-12-22, with AI assistance from Claude Code, from public evidence. adamjen has not confirmed these notes. The run files and `credit.json` are unchanged.
+
+- **Harness commit:** the commit in `credit.json` (`1df8a73`) is not in this repository or the public fork. The report's 28 unit tests match two published versions, [`7d7b572`](https://github.com/aryan0078/qwen4-coding-lab/commit/7d7b572) and [`3486f00`](https://github.com/aryan0078/qwen4-coding-lab/commit/3486f00). `lab/bench.py` and `lab/baseline.py` are identical in both. Local changes at the time of the run cannot be ruled out.
+- **Model file:** the linked model repository has no GGUF files. The served model name matches `Q4_K_M/Swift-Qwen4-35B-A3B-Q4_K_M` in [ukisai/Swift-Qwen4-35B-A3B-GGUF](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GGUF), which is the likely source. The exact file and revision are unconfirmed.
+- **Reasoning setting:** this 11/18 run is reported at the default setting. The 13/18 `xhigh` result has no evidence files here and is not on the board.
