@@ -1,8 +1,0 @@
-{
-  "name": "adamjen",
-  "model": "Muse-Glimmer-1.5-30B-Parallel (Strata, local; exact GGUF revision unconfirmed)",
-  "hardware": "1x NVIDIA RTX 3090 (24 GiB), 93 GiB system RAM (~40 GiB usable)",
-  "runtime": "Strata (Muse-Glimmer-1.5-30B-Parallel entry, 2 slots x 250k context) via llama-swap",
-  "commit": "8339f0adf3073bdab7e82af6ad82af9a7b700ed8",
-  "ai_assistance": "pi coding agent (two Muse-Glimmer-1.5-30B-Parallel:xhigh subagents, one per 9-task shard) ran the protocol and prepared this report; Adam Jenner reviewed and approved the submission"
-}
