@@ -1,12 +1,28 @@
 # Qwen4 Coding Lab
 
-**Can Qwen4 learn to recover from bad edits, and does its built-in n-gram memory help?**
+[Project website](https://aryan0078.github.io/qwen4-coding-lab/) · [Goal tracker](https://github.com/aryan0078/qwen4-coding-lab/issues/18) · [Open tasks](https://aryan0078.github.io/qwen4-coding-lab/#work) · [AI guide](docs/AI_GUIDE.md) · [Credits](CREDITS.md)
 
-An independent, open-source research project for Qwen4-35B-A3B-Unbound v1.4. We study multi-file repository changes, frontend and full-stack applications, and algorithms. We want more correct solutions on unfamiliar tasks at the same inference budget.
+## Goal
 
-[Research plan](docs/PLAN.md) · [Contribute GPU time or tasks](CONTRIBUTING.md) · [Open experiments](https://github.com/aryan0078/qwen4-coding-lab/issues) · [Run protocol](docs/RUNS.md)
+**Make Qwen4-35B-A3B-Unbound solve unfamiliar coding tasks more reliably on consumer hardware, then measure how close it gets to Claude Opus 5.5 at a fixed budget.** We study multi-file engineering, frontend and full-stack work, and algorithms. We will test whether learning from failed edits and adapting Qwen4’s n-gram memory reader improve one-attempt solutions.
 
-**Status — collecting baselines.** The tools below are ready. The evaluation suite, training runs and adapted weights are proposed work. No measured improvement or Opus parity claim yet. The example results are synthetic.
+1. **Establish a baseline.** The [first milestone](https://github.com/aryan0078/qwen4-coding-lab/milestone/1) needs eight development tasks per track and two independent reproductions.
+2. **Demonstrate improvement.** On fresh tasks, target at least five percentage points above unchanged Unbound, with a paired 95% interval above zero, no track down more than three points by point estimate and no new blocking tool failures.
+3. **Measure the remaining gap.** Reserve a parity claim for a preregistered independent comparison whose entire paired 95% interval lies within ±3 percentage points of Opus on the declared task mix. Recheck the final deployment on consumer GPUs.
+
+**Current status** — No verified Unbound versus Opus result has been submitted. The [public results panel](https://aryan0078.github.io/qwen4-coding-lab/#scores) separates published stock settings from community runs. Our reference machine has two RTX 3060 GPUs with 12 GiB each, 61 GiB usable system RAM and QEngine v2.4.0 running Unbound v1.4 A-KF at 256K context. Training and new weights remain proposed work.
+
+[Research plan](docs/PLAN.md) · [Contribution guide](CONTRIBUTING.md) · [Run protocol](docs/RUNS.md) · [Agent instructions](AGENTS.md)
+
+## Run a coding comparison
+
+The public **core-v1** suite checks six generated Python functions against 31 cases. It is a small development suite, separate from the 24-task study and from private external benchmarks. Run from the cloned repo with Python 3.10+.
+
+```bash
+python3 -m lab.bench check --with-opus
+```
+
+This previews the protocol without spending money. [Follow the setup and benchmark standard](docs/BENCHMARK.md) for Docker verification, candidate-only testing, an opt-in paid Opus comparison, adding versioned suites and submitting results. Open a paired report locally on the [website](https://aryan0078.github.io/qwen4-coding-lab/#benchmark).
 
 ## Model links
 
@@ -63,4 +79,4 @@ Compare one submitted solution per task using fixed tools, context, token and ti
 
 ## License and attribution
 
-Original code and documentation are licensed under [Apache 2.0](LICENSE). No weights or third-party training sets are included. Follow the upstream model and data licenses and preserve required attribution and notices when distributing derivatives. This community project is independent of Qwen, nokeep, QEngine, Anthropic and Artificial Analysis.
+See [credits, research influences and third-party notices](CREDITS.md). Original code and documentation are licensed under [Apache 2.0](LICENSE). No weights or third-party training sets are included. Follow the upstream model and data licenses and preserve required attribution and notices when distributing derivatives. This community project is independent of Qwen, nokeep, QEngine, Anthropic and Artificial Analysis.

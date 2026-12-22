@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen4 Coding Lab · Open research</title>
+<meta name="description" content="Help improve Qwen4-35B-A3B-Unbound on real coding tasks. Find open work, run a comparison or contribute an experiment.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/lab.css">
+<script src="assets/work.js" defer></script><script src="assets/site.js" defer></script><script src="assets/knot.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></symbol>
+</svg>
+<header id="top"><div class="wrap nav">
+<a href="#top" class="brand"><img src="assets/mark.svg" alt="" width="31" height="31">Qwen4 Coding Lab</a>
+<nav id="nav"><a href="#scores">Results</a><a href="#work">Open tasks</a><a href="#benchmark">Benchmark</a><a href="#research">Research</a><a href="#ai">AI guide</a><a href="#credits">Credits</a></nav>
+<a class="button small" href="https://github.com/aryan0078/qwen4-coding-lab">GitHub <svg><use href="#out"/></svg></a>
+<button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</div></header>
+<main>
+<section class="wrap hero">
+<div class="intro">
+<div class="eyebrow"><i></i> Open research <span>/</span> Apache 2.0</div>
+<h1>Qwen4<br>Coding Lab<span>.</span></h1>
+<p>Help Qwen4 Unbound write better code. We’re testing how it learns from failed edits and measuring the gap to Claude Opus 5.5.</p>
+<div class="buttons"><a class="button primary" href="#work">Find a task <svg><use href="#down"/></svg></a>
+<a class="button" href="https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound/tree/v1.4">Hugging Face <svg><use href="#out"/></svg></a></div>
+</div>
+<figure class="graphic" aria-label="Illustrative three-dimensional particle knot">
+<canvas id="knot" aria-hidden="true"></canvas><b class="plus tl"></b><b class="plus tr"></b><b class="plus bl"></b><b class="plus br"></b>
+<figcaption>35B-A3B &nbsp; / &nbsp; UNBOUND V1.4</figcaption>
+<button id="pause" aria-label="Pause animation"><span></span></button>
+</figure>
+</section>
+<section class="band" id="work"><div class="wrap">
+<div class="row"><h2>Open tasks <span id="count"></span></h2><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/CONTRIBUTING.md">Contribution guide <svg><use href="#out"/></svg></a></div>
+<div class="tools"><div class="filters" role="group" aria-label="Filter by experience or hardware">
+<button aria-pressed="true">All tasks</button><button aria-pressed="false">First issue</button><button aria-pressed="false">No GPU</button><button aria-pressed="false">GPU</button><button aria-pressed="false">Large GPU</button></div>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search tasks" aria-label="Search tasks"></label></div>
+<div id="issues" aria-live="polite"></div>
+<div class="row end"><button class="link" id="more">Show more</button><span id="fresh"></span></div>
+<noscript><a href="https://github.com/aryan0078/qwen4-coding-lab/issues">View the task board on GitHub</a></noscript>
+</div></section>
+<section class="wrap" id="scores">
+<div class="eyebrow">Published results &nbsp; / &nbsp; 22 Dec 2026</div>
+<div class="row"><h2>Who’s closest to Opus?</h2>
+<label class="sort">Rank by <select id="metric"><option value="both">Mean gap</option><option value="fc">FrontierCode-AA</option><option value="tb">Terminal-Bench</option></select></label></div>
+<p id="closest" aria-live="polite"></p>
+<div class="tablewrap"><table class="results"><thead><tr><th>Model · effort</th><th>FrontierCode-AA 2.0</th><th>Terminal-Bench 4.1</th><th>Gap to Opus</th></tr></thead><tbody id="ranked"></tbody></table></div>
+<p class="footnote">Sources: Artificial Analysis for <a href="https://artificialanalysis.ai/models/claude-opus-5-5">Opus 5.5</a> (max, default fallback) and <a href="https://artificialanalysis.ai/models/comparisons/qwen4-35b-a3b-vs-minimax-m4">stock Qwen4 35B A3B</a>. The mean gap is our average of the two absolute percentage-point differences. Smaller is closer. Reported settings use different inference budgets.</p>
+<div class="hardwarebox">
+<div><div class="eyebrow">Lab reference machine</div><h3>2 × GeForce RTX 3060</h3><p>12 GiB VRAM per GPU · 61 GiB usable system RAM</p><p>Unbound v1.4 A-KF · QEngine v2.4.0 · 256K context</p></div>
+<div><div class="eyebrow">Community results</div><h3 id="leader">Awaiting a verified pair</h3><p id="boardNote">No paired Unbound result yet. Our six-task suite is scored separately from Artificial Analysis.</p>
+<a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/issues/new?template=experiment.md">Submit a paired run <svg><use href="#out"/></svg></a></div>
+</div>
+<div class="tablewrap" id="community" hidden></div>
+</section>
+<section class="wrap split" id="benchmark"><div><div class="eyebrow">01 &nbsp; / &nbsp; Benchmark</div>
+<h2>Compare with <br>Opus 5.5</h2><p>Six Python tasks cover repository logic, web state and algorithms. Both models get the same prompts and output cap. Docker checks every answer against the same cases.</p>
+<a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/docs/BENCHMARK.md">Run or extend the suite <svg><use href="#out"/></svg></a></div>
+<div class="terminal"><div class="termhead"><span>LOCAL TERMINAL</span><button class="copier" data-target="commands"><svg><use href="#copy"/></svg> Copy</button></div>
+<pre id="commands">git clone https://github.com/aryan0078/qwen4-coding-lab.git
+cd qwen4-coding-lab
+python3 -m lab.bench check --with-opus</pre>
+<div class="hint">Preview only. No API calls. A live comparison requires a model endpoint, Docker and a paid Anthropic API key.</div>
+<label class="upload">Open local report <input type="file" id="file" accept=".json,application/json"></label>
+<div id="report" aria-live="polite">Choose report.json to view scores in your browser. Files stay on this device.</div>
+</div></section>
+<section class="band" id="research"><div class="wrap"><div class="row"><h2>Research plan</h2><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/issues/18">Project goal <svg><use href="#out"/></svg></a></div>
+<div class="tracks">
+<article><div class="eyebrow">01 / Baseline</div><h3>Measure the starting point</h3><p>Build 24 development tasks across three tracks. Reproduce the comparison on independent hardware before training.</p><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/milestone/1">First milestone <svg><use href="#out"/></svg></a></article>
+<article><div class="eyebrow">02 / Recovery</div><h3>Learn from failed edits</h3><p>Replay two continuations from the same mistake. Test whether verified repairs teach better decisions than ordinary examples.</p><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/issues/5">Study recovery <svg><use href="#out"/></svg></a></article>
+<article><div class="eyebrow">03 / Memory</div><h3>Test the memory reader</h3><p>Compare a small adapter on Qwen4’s n-gram reader with equally sized attention updates and a shuffled lookup control.</p><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/docs/PLAN.md">Read the full plan <svg><use href="#out"/></svg></a></article>
+</div></div></section>
+<section class="wrap split" id="ai"><div><div class="eyebrow">Contributor tools</div><h2>Work with AI</h2><p>Give a coding assistant one focused task. Keep secrets, sealed evaluations and private data out of the prompt. Review every change before submitting.</p><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/docs/AI_GUIDE.md">Read the AI guide <svg><use href="#out"/></svg></a></div>
+<div class="prompt"><div class="termhead"><select aria-label="Choose a prompt" id="promptChoice"><option>Plan an issue</option><option>Build a benchmark</option><option>Review my changes</option></select><button class="copier" data-target="prompt"><svg><use href="#copy"/></svg> Copy</button></div><p id="prompt"></p></div></section>
+<section class="band" id="credits"><div class="wrap"><div class="row"><h2>Credits</h2><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/CREDITS.md">All sources &amp; licenses <svg><use href="#out"/></svg></a></div>
+<p class="creditline">An independent project by <a href="https://github.com/aryan0078">aryan0078</a> and <a href="https://github.com/aryan0078/qwen4-coding-lab/graphs/contributors">the community</a>.</p>
+<div class="creditgrid">
+<div><h3>Model foundations</h3><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen team · Qwen4</a><a href="https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound/tree/v1.4">nokeep · Unbound v1.4</a><a href="https://huggingface.co/jfiekdjdk/Qwen4-35B-A3B-Unbound-v1.4-QEngine-AKF">jfiekdjdk · A-KF build</a></div>
+<div><h3>Research influences</h3><a href="https://arxiv.org/abs/2106.09685">LoRA</a><a href="https://arxiv.org/abs/2601.07372">Engram</a><a href="https://arxiv.org/abs/2609.33875">Counterfactual Rollout Replay</a></div>
+<div><h3>Tools and platforms</h3><a href="https://www.python.org/">Python</a><a href="https://www.docker.com/">Docker</a><a href="https://platform.claude.com/docs/en/models/opus-5-5/overview">Anthropic · Opus 5.5 API</a></div>
+</div></div></section>
+</main>
+<footer class="wrap row"><a href="#top" class="brand"><img src="assets/mark.svg" width="24" height="24" alt="">Qwen4 Coding Lab</a><a href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/LICENSE">Apache 2.0</a></footer>
+</body></html>
