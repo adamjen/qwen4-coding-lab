@@ -1,0 +1,20 @@
+{
+  "unbound": {
+    "id": "nokeepai/Qwen4-35B-A3B-Unbound",
+    "revision": "51d1db697eb4613ba5aa478d485f0df0feb06190",
+    "format": "HF",
+    "role": "Primary Unbound v1.4 training reference"
+  },
+  "stock": {
+    "id": "Qwen/Qwen4-35B-A3B",
+    "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "format": "HF",
+    "role": "Stock control"
+  },
+  "akf": {
+    "id": "jfiekdjdk/Qwen4-35B-A3B-Unbound-v1.4-QEngine-AKF",
+    "revision": "9eae2a5b4eadf0dfc6f2eb7de31f2c6f9940424b",
+    "format": "QEngine",
+    "role": "Third-party deployment control"
+  }
+}

@@ -1,0 +1,8 @@
+[
+  {"id":"repo-1","track":"repo","prompt":"Python. Return the final value of a after this code. a = [1, 2, 3]; b = a; a += [4]; b[0] = len(a); a = a[1:] + b[:1]","expected":[2,3,4,4]},
+  {"id":"repo-2","track":"repo","prompt":"Python. A config loader uses effective = {**defaults, **site, **user}. defaults has retry=3 and cache=true. site has retry=0. user has cache=false. Return [effective['retry'], effective['cache']].","expected":[0,false]},
+  {"id":"web-1","track":"web","prompt":"JavaScript. What is the final array a after microtasks drain? const a=[]; Promise.resolve().then(()=>a.push(2)).then(()=>a.push(4)); a.push(1); queueMicrotask(()=>a.push(3));","expected":[1,2,3,4]},
+  {"id":"web-2","track":"web","prompt":"A UI increments requestId on every query. It commits a result only when its ID equals the most recently issued ID. Queries 1, 2, 3 start before any finish. Responses arrive in order 2, 3, 1. Return the array of committed IDs.","expected":[3]},
+  {"id":"algo-1","track":"algo","prompt":"For [4,1,4,3,2,5] return the maximum in each consecutive length-three window, in order.","expected":[4,4,4,5]},
+  {"id":"algo-2","track":"algo","prompt":"A directed graph has edges A to B cost 8, A to C cost 3, C to B cost 2, B to D cost 4, C to D cost 9. Return shortest distances from A in order [A,B,C,D].","expected":[0,5,3,9]}
+]

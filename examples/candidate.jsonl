@@ -1,0 +1,6 @@
+{"model": "synthetic-candidate", "task": "repo1", "track": "repo", "family": "repo1", "protocol": "synthetic-only-v1", "passed": true}
+{"model": "synthetic-candidate", "task": "repo2", "track": "repo", "family": "repo2", "protocol": "synthetic-only-v1", "passed": true}
+{"model": "synthetic-candidate", "task": "web1", "track": "web", "family": "web1", "protocol": "synthetic-only-v1", "passed": false}
+{"model": "synthetic-candidate", "task": "web2", "track": "web", "family": "web2", "protocol": "synthetic-only-v1", "passed": false}
+{"model": "synthetic-candidate", "task": "algo1", "track": "algo", "family": "algo1", "protocol": "synthetic-only-v1", "passed": true}
+{"model": "synthetic-candidate", "task": "algo2", "track": "algo", "family": "algo2", "protocol": "synthetic-only-v1", "passed": true}
