@@ -20,7 +20,7 @@ Public file and data checks, independent audit status or unavailable
 Unit tests, reference verification and failures
 Live benchmark or reason skipped
 Suite, digest, model revision, precision, runtime and hardware
-Workers, generation limit, defaults or overrides, elapsed time
+Workers, generation limit, reasoning setting, other defaults or overrides, elapsed time
 All tasks, per-track passes, strict audit, errors, truncations and aborted runs
 Evidence folder, limitations and reproducibility notes
 ```
@@ -35,12 +35,16 @@ python3 -m lab.baseline --base-url http://127.0.0.1:8000/v1 --model qwen4 --work
 ```
 
 2. Keep raw files in ignored `runs/`. Inspect the output for private identifiers. Create `reports/your-handle/20261222-trial-01/` on your branch using your lowercase GitHub handle and a unique lowercase run ID. Copy the complete sanitized `run.json` and `candidate.jsonl` there. For a paid paired comparison also include `opus.jsonl` and `report.json`. Never include secrets, logs, endpoint URLs, private paths, weights, full responses or reasoning.
-3. Add `credit.json` using the [template](../examples/credit-template.json). Use the exact 40-character harness commit, hardware, model revision, runtime and short AI disclosure. Use a preferred public display name or handle. Add a short README with the reproducible commands, independent checks, all deviations, retry history and credit to task creators and reviewers.
+3. Add `credit.json` using the [template](../examples/credit-template.json). Use the exact 40-character harness commit, hardware, model revision, runtime and short AI disclosure. Use a preferred public display name or handle. Add a short README with the reproducible commands, reasoning setting, independent checks, all deviations, retry history and credit to task creators and reviewers.
 4. Run `python3 -m lab.catalog` and `python3 -m unittest discover -s tests -v`. For a local preview run `python3 -m lab.catalog --write` before serving docs. The website index is generated during deployment. Do not commit it or update anyone else's folder.
 5. Submit one PR per run. Link the issue and complete the test bench section. A reviewer checks authorship, permissions, task coverage, declared settings, evidence and any claimed replication. Public reports are self-reported unless explicitly replicated. A green test verifies structure, not honesty.
 
 ## Same protocol, separate authors
 
-Every run gets its own folder so hundreds of contributors can submit without editing a shared file. Search the website by name, handle, hardware, model or run ID. Each row links to the full evidence. It is a history of experiments, not a ranking of people. Missing Opus results stay blank. The default board uses only core-v2 at the standard 4,096-token cap. Report experimental protocols or different caps in their own issues.
+Every run gets its own folder so hundreds of contributors can submit without editing a shared file. Search the website by name, handle, hardware, model or run ID. Each row links to the full evidence. It is a history of experiments, not a ranking of people. Missing Opus results stay blank. The default board uses only core-v2 at the standard 4,096-token cap. Report other experimental protocols or different caps in their own issues.
+
+**Extra thinking is allowed.** You can submit a core-v2 run with a non-default reasoning setting, such as `xhigh`. State the exact setting and how you applied it in the report README and the PR. Write "default" if you did not change it. Submit runs with different settings as separate reports, each in its own folder. The suite, prompts, grader and 4,096-token cap stay the same.
+
+The board, `run.json` and protocol digest do not record the reasoning setting, so check each README before comparing runs. Do not present runs with different settings as a matched comparison.
 
 The index recalculates results from individual outcomes. An incomplete or inconsistent run must be explained in the issue and kept out of the comparison board. Do not publish a partial result as a complete run. To correct credit, update only the associated report with the contributor's consent and explain the change in a PR.

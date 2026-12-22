@@ -7,7 +7,7 @@
 <meta name="description" content="Help improve Qwen4-35B-A3B-Unbound on real coding tasks. Find open work, run a comparison or contribute an experiment.">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <script src="assets/theme.js"></script>
-<link rel="stylesheet" href="assets/lab.css?v=3">
+<link rel="stylesheet" href="assets/lab.css?v=5">
 <script src="assets/work.js" defer></script><script src="assets/site.js?v=3" defer></script><script src="assets/knot.js" defer></script>
 </head>
 <body>
@@ -37,6 +37,7 @@
 <h1>Qwen4<br>Coding Lab<span>.</span></h1>
 <p>Help Qwen4 Unbound write better code. We’re testing how it learns from failed edits and measuring the gap to Claude Opus 5.5.</p>
 <div class="buttons"><a class="button primary" href="#work">Find a task <svg><use href="#down"/></svg></a>
+<a class="button" href="https://colab.research.google.com/github/aryan0078/qwen4-coding-lab/blob/main/notebooks/qwen4_lab.ipynb">Open in Colab <svg><use href="#out"/></svg></a>
 <a class="button" href="https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound/tree/v1.4">Hugging Face <svg><use href="#out"/></svg></a></div>
 </div>
 <figure class="graphic" aria-label="Illustrative three-dimensional particle knot">
@@ -149,6 +150,17 @@ python3 -m lab.bench check --with-opus</pre>
 <label class="upload">Open local report <input type="file" id="file" accept=".json,application/json"></label>
 <div id="report" aria-live="polite">Choose report.json to view scores in your browser. Files stay on this device.</div>
 </div></section>
+<section class="wrap split" id="colab"><div><div class="eyebrow">Google Colab</div>
+<h2>Run it in your browser</h2><p>The notebook installs the lab, runs its checks and tests a LoRA adapter on a tiny model. The default steps work on a free CPU runtime.</p>
+<p>Fitting an adapter needs a cleared training file. None has been released yet.</p>
+<div class="buttons"><a class="button primary" href="https://colab.research.google.com/github/aryan0078/qwen4-coding-lab/blob/main/notebooks/qwen4_lab.ipynb">Open in Colab <svg><use href="#out"/></svg></a>
+<a class="button" href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/docs/COLAB.md">Colab guide <svg><use href="#out"/></svg></a></div></div>
+<div class="tablewrap"><table class="results raw"><thead><tr><th>Step</th><th>Runtime</th></tr></thead><tbody>
+<tr><td>Tests and tiny gradient check</td><td>CPU</td></tr>
+<tr><td>Qwen2.5-Coder-0.5B gradient check</td><td>GPU, 5 GiB free</td></tr>
+<tr><td>Qwen4-35B Unbound gradient check</td><td>GPU, 120 GiB free</td></tr>
+<tr><td>Adapter fit on a cleared file</td><td>Same GPU as its model</td></tr>
+</tbody></table></div></section>
 <section class="band" id="research"><div class="wrap"><div class="row"><h2>Research plan</h2><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/issues/18">Project goal <svg><use href="#out"/></svg></a></div>
 <div class="tracks">
 <article><div class="eyebrow">01 / Baseline</div><h3>Measure the starting point</h3><p>Build 24 development tasks across three tracks. Reproduce the comparison on independent hardware before training.</p><a class="link" href="https://github.com/aryan0078/qwen4-coding-lab/milestone/1">First milestone <svg><use href="#out"/></svg></a></article>
@@ -166,13 +178,13 @@ python3 -m lab.bench check --with-opus</pre>
 </div></div></section>
 <section class="wrap" id="support" aria-labelledby="support-title">
 <div><h2 id="support-title">Support the lab</h2>
-<p>Optional support for <a href="https://github.com/aryan0078">@aryan0078</a>, who maintains the benchmark and publishes the test results.</p>
-<p>Stripe checkout is currently unavailable. You can still <a href="#work">pick a task</a> or <a href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/docs/REPORTING.md">report a run</a>.</p></div>
+<p>Choose your amount on GitHub Sponsors to support <a href="https://github.com/aryan0078">@aryan0078</a>, who maintains the benchmark and publishes the test results.</p>
+<p>You can also <a href="#work">pick a task</a> or <a href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/docs/REPORTING.md">report a run</a>.</p></div>
 <div class="support-options">
-<article id="sponsor"><h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5a5.4 5.4 0 0 0-8 0A5.4 5.4 0 0 0 4 13l8 8 8-8a5.4 5.4 0 0 0 0-8Z"/></svg>Sponsor</h3><p>Support the coding benchmark and its open test suite.</p></article>
-<article id="coffee"><h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></svg>Buy me a coffee</h3><p>Thank the maintainer for a useful tool or published result.</p></article>
+<a id="sponsor" href="https://github.com/sponsors/aryan0078?frequency=recurring"><h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5a5.4 5.4 0 0 0-8 0A5.4 5.4 0 0 0 4 13l8 8 8-8a5.4 5.4 0 0 0 0-8Z"/></svg>Sponsor</h3><p>Support the coding benchmark and its open test suite.</p><span>Sponsor monthly <svg aria-hidden="true"><use href="#out"/></svg></span></a>
+<a id="coffee" href="https://github.com/sponsors/aryan0078?frequency=one-time"><h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></svg>Buy me a coffee</h3><p>Thank the maintainer for a useful tool or published result.</p><span>One-time gift <svg aria-hidden="true"><use href="#out"/></svg></span></a>
 </div>
 </section>
 </main>
-<footer class="wrap row"><a href="#top" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" class="logo" aria-hidden="true"><path d="M20 1 38 10 20 19 2 10ZM2 15l18 9 18-9v6l-18 9-18-9zm0 11 18 9 18-9v5L20 40 2 31z"/></svg>Qwen4 Coding Lab</a><a href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/LICENSE">Apache 2.0</a></footer>
+<footer class="wrap row"><a href="#top" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" class="logo" aria-hidden="true"><path d="M20 1 38 10 20 19 2 10ZM2 15l18 9 18-9v6l-18 9-18-9zm0 11 18 9 18-9v5L20 40 2 31z"/></svg>Qwen4 Coding Lab</a><div class="footlinks"><a href="https://github.com/sponsors/aryan0078?frequency=recurring">Sponsor</a><a href="https://github.com/sponsors/aryan0078?frequency=one-time">Buy me a coffee</a><a href="https://github.com/aryan0078/qwen4-coding-lab/blob/main/LICENSE">Apache 2.0</a></div></footer>
 </body></html>

@@ -66,6 +66,7 @@ git status --short
 
 - For Python function benchmarks, see [the benchmark standard](docs/BENCHMARK.md). For full repository, UI and algorithm projects, use the development layout above.
 - For GPU runs, first post a plan using the [compute template](https://github.com/aryan0078/qwen4-coding-lab/issues/new?template=compute.md). State peak memory per device, precision, seed, shard and spending limit. Wait for a frozen manifest before a coordinated run.
+- For Google Colab, follow [the Colab guide](docs/COLAB.md). Clear all outputs before committing the notebook and keep every GPU, fitting and download switch off by default.
 - For the website, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`. Test desktop and mobile, offline fallback, keyboard navigation and report loading. Run `python3 -m lab.catalog --write` first for the generated run history. The board reads open issues labeled “help wanted”. Use one hardware label per issue.
 - For reviews, require the **Public data checks** job, verify the declared source lineage and inspect for derivatives. Reviewers must check independent evidence, failure handling, paired coverage and unchanged protocol settings. Flag possible licensing or data leakage issues before merging.
 
