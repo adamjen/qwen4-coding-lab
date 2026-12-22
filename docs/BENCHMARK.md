@@ -49,6 +49,24 @@ Both arms see the exact same task brief, with no cases or reference code in the 
 - For a public submission pass `--author YOUR-HANDLE` and follow the [test bench and credit requirements](REPORTING.md). One folder per run keeps contributions independent. The site computes scores from all 18 task rows at the default cap. Submit actual Opus rows for a paired result. Never estimate them.
 - For parallel candidate-only runs use `python3 -m lab.baseline --base-url http://127.0.0.1:8000/v1 --model qwen4 --author YOUR-HANDLE --workers 4 --out runs/local-02`. Concurrency affects timing. The paired command uses sequential requests.
 
+## Run the open HumanEval+ tests
+
+[HumanEval+](https://huggingface.co/datasets/evalplus/humanevalplus) by EvalPlus adds 164 public Python tasks and 125,033 checks. It is a separate suite. Its scores are never mixed with core-v2.
+
+```bash
+python3 -m lab.open_tests check
+python3 -m lab.open_tests verify
+python3 -m lab.open_tests run --base-url http://127.0.0.1:8000/v1 --model qwen4 --workers 4 --author YOUR-HANDLE --out runs/open-01
+```
+
+- `check` downloads an 11 MB file from a pinned revision into ignored `runs/` and confirms its SHA-256. `verify` runs every reference and a wrong answer for each task in Docker, which took about a minute on an 8-core laptop. `run` sends 164 requests of up to 4,096 tokens each.
+- The downloaded Python is read as data on your machine. Model answers and reference code run only in Docker.
+- `run.json` records the lab commit, whether the clone had local changes, and the reasoning setting. Use a clean, public commit. For six tasks with very large answers, the comparison runs inside the container.
+- We changed one task. The published check for `HumanEval/32` cannot accept a correct answer, so we test that the answer is a root of the polynomial. We skip 4 of its 886 inputs because the published reference fails them. The prompt and sandbox also differ from EvalPlus, so do not compare these scores directly with its leaderboard.
+- These problems have been public since 2021. Models may have trained on them. Never use them, or answers to them, for training here.
+
+To share a run, follow the [reporting guide](REPORTING.md). It appears on the [benchmark totals page](https://aryan0078.github.io/qwen4-coding-lab/results.html).
+
 ## Add a benchmark
 
 1. Propose what ability the suite isolates and why existing tasks miss it. Check for overlap. Use a new version directory such as `benchmarks/my-suite-v1/`. Keep published versions immutable. For one proposed task, submit it to a draft suite issue until enough tasks exist to balance all tracks.

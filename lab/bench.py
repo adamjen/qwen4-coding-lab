@@ -86,14 +86,14 @@ def validate(folder):
     return tasks
 
 
-def sandbox(code, inputs):
+def sandbox(code, inputs, wrapper=WRAPPER, limit=65536, memory="192m", cpu=4, timeout=20):
     """One disposable process per task. No answer keys, mounts or env forwarding."""
     name = "qcl-" + uuid.uuid4().hex
     command = ["docker", "run", "--name", name, "--rm", "-i", "--pull=never",
                "--network=none", "--read-only", "--user=65534:65534", "--cap-drop=ALL",
-               "--security-opt=no-new-privileges", "--pids-limit=16", "--memory=192m",
-               "--cpus=1", "--ulimit", "cpu=4:4", "--log-driver=none",
-               IMAGE, "python", "-I", "-S", "-B", "-c", WRAPPER]
+               "--security-opt=no-new-privileges", "--pids-limit=16", "--memory=" + memory,
+               "--cpus=1", "--ulimit", f"cpu={cpu}:{cpu}", "--log-driver=none",
+               IMAGE, "python", "-I", "-S", "-B", "-c", wrapper]
     with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                           stderr=subprocess.DEVNULL) as proc:
         output = []
@@ -102,7 +102,7 @@ def sandbox(code, inputs):
             try:
                 proc.stdin.write(canonical([code, inputs]).encode())
                 proc.stdin.close()
-                output.append(proc.stdout.read(65537))
+                output.append(proc.stdout.read(limit + 1))
                 proc.stdout.close()
             except (BrokenPipeError, OSError):
                 return
@@ -110,7 +110,7 @@ def sandbox(code, inputs):
         worker = threading.Thread(target=exchange, daemon=True)
         worker.start()
         try:
-            rc = proc.wait(timeout=20)
+            rc = proc.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
             proc.kill()
             subprocess.run(["docker", "rm", "-f", name], capture_output=True, timeout=15)
@@ -119,7 +119,7 @@ def sandbox(code, inputs):
             worker.join(timeout=5)
         if rc in (125, 126, 127):
             raise RuntimeError("Docker failed. Check daemon, image and limits.")
-        if rc or not output or len(output[0]) > 65536:
+        if rc or not output or len(output[0]) > limit:
             return "runtime_error", None
         try:
             return "ok", json.loads(output[0])
@@ -162,7 +162,7 @@ def request(task, arm, args):
         if os.getenv("LAB_API_KEY"):
             headers["Authorization"] = "Bearer " + os.environ["LAB_API_KEY"]
     payload = {"model": model, "max_tokens": args.max_tokens,
-               "messages": [{"role": "user", "content": PREFIX + task["prompt"]}]}
+               "messages": [{"role": "user", "content": task.get("prefix", PREFIX) + task["prompt"]}]}
     if os.getenv("LAB_REASONING_EFFORT"):  # Adam 2026-12-23: disclosed override, not a protocol change
         payload["thinking"] = True
         payload["reasoning_effort"] = os.environ["LAB_REASONING_EFFORT"]

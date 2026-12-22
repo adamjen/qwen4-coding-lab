@@ -14,6 +14,7 @@ checkpoints/
 *.bin
 *.log
 docs/board.json
+docs/totals.json
 
 # Defense in depth. Offline records must never enter a checkout.
 .qcl-*

@@ -32,6 +32,10 @@ The commit hook scans Git's index, including forcibly staged files. The push hoo
 
 Assign the entire repository family before generating a single repair. Forks, templates, upstream snapshots, translated and renamed versions, generated variants and related algorithm problems stay in one pool. Include prior trials, failed examples, teacher demonstrations and retrieval sources in the inventory. A private pool cannot be made from a subset of already published fixtures. Unknown origin or suspected overlap blocks the run pending human review.
 
+### Open tests from other projects
+
+HumanEval+ is development data. It is downloaded at run time and is not stored here, so the automatic overlap checks do not cover it. Never put its problems, answers or model replies into training data. Custodians must check training and holdout pools against it separately.
+
 ### Public development tasks
 
 Keep versioned Python suites in [benchmarks](../benchmarks) under the [existing schema](BENCHMARK.md). Each new repository or UI development task goes in `tasks/dev/<track>/<id>/` with a UTF-8 `brief.txt`, text sources, checks, and `provenance.json`. The following is a synthetic format example. Replace the example values with independently reviewed public provenance.
