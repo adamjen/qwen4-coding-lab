@@ -121,7 +121,7 @@ function rankSettings(){
     $('#ranked').append(tr);
   });
   const name=element('strong',sorted[1][0]);
-  $('#closest').replaceChildren(name,' is closest among the four published stock settings, '+gap(sorted[1]).toFixed(1)+' percentage points from Opus '+(metric==='both'?'on average.':'on this measure.'));
+  $('#stockText').replaceChildren(name,' is closest among the four published stock settings, '+gap(sorted[1]).toFixed(1)+' percentage points from Opus '+(metric==='both'?'on average.':'on this measure.'));
 }
 $('#metric').onchange=rankSettings;
 rankSettings();
@@ -166,14 +166,89 @@ $('#prevRun').onclick=()=>{runPage--;displayRuns();$('#runs').scrollIntoView();}
 $('#nextRun').onclick=()=>{runPage++;displayRuns();$('#runs').scrollIntoView();};
 $('#runQuery').oninput=$('#runSort').onchange=()=>{runPage=0;displayRuns();};
 $('#prevRun').disabled=$('#nextRun').disabled=true;
-fetch('board.json').then(r=>{if(!r.ok)throw new Error();return r.json()}).then(items=>{
-  runs=items;runPage=0;displayRuns();
-  const pairs=runs.filter(r=>r.opus!=null).sort((a,b)=>Math.abs(a.passed-a.opus)-Math.abs(b.passed-b.opus));
-  if(pairs.length){
-    const r=pairs[0];
-    $('#leader').textContent=r.author+' · '+(100*Math.abs(r.passed-r.opus)/18).toFixed(1)+' pp gap';
-    $('#boardNote').textContent='Smallest absolute core-v2 gap. Compare all pairs using the contributor runs filter. This small suite cannot establish parity.';
+const cleanModel=r=>r.model.replace(/[;,]?\s*https?:\/\/[^\s)]+/g,'').replace(/\s*\(\s*\)/,'');
+const reportUrl=r=>'https://github.com/'+repo+'/tree/main/reports/'+encodeURIComponent(r.author.slice(1).toLowerCase())+'/'+encodeURIComponent(r.id);
+const anchor=(text,href)=>{const a=element('a',text);a.href=href;return a;};
+const most=list=>list.reduce((a,b)=>!a||b.passed>a.passed||(b.passed===a.passed&&b.utc<a.utc)?b:a,null);
+const pct=(n,total)=>(100*n/total).toFixed(1);
+
+function showBest(r,total){
+  if(!r){$('#bestModel').textContent='No runs published yet';return;}
+  $('#bestDate').textContent='/ '+r.utc.slice(0,10)+' UTC';
+  $('#bestEvidence').href=reportUrl(r);
+  $('#bestModel').textContent=cleanModel(r);
+  const left=total-r.passed;
+  $('#bestText').textContent='Solved '+r.passed+' of '+total+' tasks. '+(left?left+(left===1?' task':' tasks')+' left, '+pct(left,total)+' points from a full score.':'A full score on this suite.');
+  const facts=[r.hardware,r.workers&&r.workers+(r.workers===1?' slot':' slots'),r.wall&&r.wall.toFixed(1)+' s inference'].filter(Boolean);
+  $('#bestBy').replaceChildren('Run by ',anchor(r.author,'https://github.com/'+encodeURIComponent(r.author.slice(1))),' · '+facts.join(' · '));
+  $('#bestPct').textContent=pct(r.passed,total)+'%';
+  $('#bestCount').textContent=r.passed+' / '+total+' passed';
+  const tracks=[['repo','Repo logic'],['web','Web state'],['algo','Algorithms']], each=total/tracks.length;
+  const bars=document.querySelectorAll('#bestScore .trackmeter i');
+  $('#bestTracks').replaceChildren(...tracks.map(([key,label],i)=>{
+    bars[i].style.setProperty('--rate',100*r.tracks[key]/each+'%');
+    const span=element('span',label+' ');span.append(element('b',r.tracks[key]+'/'+each));return span;
+  }));
+  $('#bestTasks').replaceChildren(...r.tasks.map(([task,original,format,outcome])=>{
+    const tr=element('tr','');
+    for(const text of [task,original?'Original':'New',format,outcome.replaceAll('_',' ')])tr.append(element('td',text));
+    return tr;
+  }));
+  $('#bestFormat').textContent=r.fenced+' of '+total+' replies used a Markdown code block. Graded as raw Python, the full replies gave '+r.strict+(r.strict===1?' pass.':' passes.');
+  $('#bestScore').hidden=$('#breakdown').hidden=false;
+}
+
+function showDistance(core,open){
+  const groups=new Map();
+  for(const [suite,list] of [['core',core.runs],['open',open.runs]])for(const r of list){
+    const key=r.author.toLowerCase()+'\n'+cleanModel(r);
+    if(!groups.has(key))groups.set(key,{author:r.author,model:cleanModel(r),core:[],open:[]});
+    groups.get(key)[suite].push(r);
   }
-}).catch(()=>{$('#entries').textContent='Run index unavailable. Open the reports directory on GitHub.';});
+  const gap=r=>Math.abs(r.passed-r.opus);
+  const rows=[...groups.values()].map(g=>({author:g.author,model:g.model,core:most(g.core),open:most(g.open),
+    pair:g.core.filter(r=>r.opus!=null).sort((a,b)=>gap(a)-gap(b))[0]}));
+  const rate=r=>r?r.passed:-1;
+  rows.sort((a,b)=>(a.pair?gap(a.pair):Infinity)-(b.pair?gap(b.pair):Infinity)||rate(b.core)-rate(a.core)||rate(b.open)-rate(a.open));
+  $('#distance').hidden=!rows.length;
+  if(!rows.length){$('#closest').textContent='No runs published yet.';return;}
+  const cell=(r,total)=>{
+    const td=element('td','');
+    if(!r){td.textContent='Not run';return td;}
+    td.append(anchor(r.passed+'/'+total,reportUrl(r)),element('small',pct(r.passed,total)+'% · '+(total-r.passed)+' left'));
+    return td;
+  };
+  $('#models').replaceChildren(...rows.map((g,i)=>{
+    const tr=element('tr','',i?'':'best'), who=element('td','',''), last=element('td','');
+    who.append(element('b',g.model),element('small',g.author));
+    if(g.pair){
+      const d=g.pair.opus-g.pair.passed;
+      last.append(d?pct(Math.abs(d),core.tasks)+' pp '+(d>0?'behind':'ahead'):'Same score',
+        element('small',g.pair.passed+' vs '+g.pair.opus+' of '+core.tasks));
+    }else last.textContent='Not measured';
+    tr.append(who,cell(g.core,core.tasks),cell(g.open,open.tasks),last);
+    return tr;
+  }));
+  const top=rows[0], name=element('strong',top.model);
+  if(top.pair){
+    const d=top.pair.opus-top.pair.passed;
+    $('#closest').replaceChildren(name,' by '+top.author+' is closest: '+(d?pct(Math.abs(d),core.tasks)+' percentage points '+(d>0?'behind':'ahead of')+' Opus 5.5':'the same score as Opus 5.5')+' on core-v2. This small suite cannot prove parity.');
+  }else if(top.core){
+    $('#closest').replaceChildren(name,' by '+top.author+' leads with '+top.core.passed+' of '+core.tasks+' core-v2 tasks. Its gap to Opus 5.5 is unknown because nobody has run Opus on these tasks yet.');
+  }else $('#closest').textContent='No core-v2 runs yet, so the gap to Opus 5.5 is unknown.';
+}
+
+live(data=>{
+  runs=data.core.runs;
+  runPage=Math.min(runPage,Math.max(0,Math.ceil(runs.length/runSize)-1));
+  displayRuns();
+  showBest(most(runs),data.core.tasks);
+  showDistance(data.core,data.open);
+},()=>{
+  $('#entries').textContent='Run index unavailable. Open the reports directory on GitHub.';
+  $('#bestModel').textContent='Results could not be loaded';
+  $('#bestText').textContent='The reports are still available on GitHub.';
+  $('#closest').textContent='Results could not be loaded. The reports are still available on GitHub.';
+});
 if(location.hash==='#archive')$('#archive').open=true;
 document.querySelector('a[href="#archive"]').onclick=()=>$('#archive').open=true;
