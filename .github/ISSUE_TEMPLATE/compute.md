@@ -6,7 +6,7 @@ title: "[Compute] "
 - Work item or proposed run
 - GPU class, count and memory per device
 - Maximum GPU-hours you want to contribute
-- Which model and precision you can run
+- Which model, quant and engine version you can run
 - Preferred shard or replication seed
 - Expected output and timing
 

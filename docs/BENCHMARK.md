@@ -43,7 +43,7 @@ Both arms see the exact same task brief, with no cases or reference code in the 
 
 ## Read and publish results
 
-- `run.json` records the UTC run time, model labels, image, cap, task count and protocol digest. The digest covers suite content, prompt prefix, wrapper, version and limits. Also record the git commit, runtime, exact checkpoint and any engine-side settings.
+- `run.json` records the UTC run time, model labels, image, cap, task count and protocol digest. The digest covers suite content, prompt prefix, wrapper, version and limits. It does not record the git commit, engine version, model file, quant or reasoning setting. [Record those yourself](REPORTING.md#identify-the-run-exactly) before the run.
 - `candidate.jsonl` and, when paired, `opus.jsonl` have one outcome per task with duration, model ID and token usage when provided. Inspect them for identifiers before sharing.
 - `report.json` is written only for a completed pair. Open it in [the local report viewer](https://aryan0078.github.io/qwen4-coding-lab/#benchmark). Positive delta means the candidate scored higher. A single additional pass changes the 18-task average by 5.56 points. Treat the interval as exploratory.
 - For a public submission pass `--author YOUR-HANDLE` and follow the [test bench and credit requirements](REPORTING.md). One folder per run keeps contributions independent. The site computes scores from all 18 task rows at the default cap. Submit actual Opus rows for a paired result. Never estimate them.

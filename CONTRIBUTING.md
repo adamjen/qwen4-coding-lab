@@ -76,4 +76,4 @@ Credit each contributor by their preferred public name or handle, with consent, 
 
 ## Report the test bench
 
-Use the [reporting standard](docs/REPORTING.md) for every PR, including AI-assisted changes. Name the public author and handle. Say what ran and what did not. One measured run goes in one contributor-owned folder. The Pages workflow builds the searchable index. No shared score file needs editing.
+Use the [reporting standard](docs/REPORTING.md) for every PR, including AI-assisted changes. Name the public author and handle. Say what ran and what did not. For a model run, [record the harness commit, engine version, exact model file, quant and reasoning setting](docs/REPORTING.md#identify-the-run-exactly). One measured run goes in one contributor-owned folder. The Pages workflow builds the searchable index. No shared score file needs editing.
