@@ -1,0 +1,87 @@
+{
+  "id": "layered-config",
+  "track": "repo",
+  "family": "layered-config",
+  "author": "Qwen4 Coding Lab contributors",
+  "license": "Apache-2.0",
+  "origin": "Original public development exercise, AI-assisted",
+  "prompt": "Merge an array of nested JSON configuration objects from left to right. Object values merge recursively if both sides are objects. Null deletes a key at the current level, even when constructing a new object. Lists and scalars replace. Return the merged object. Preserve empty objects.",
+  "reference": "def solve(data):\n    def merge(a, b):\n        out = dict(a)\n        for k, v in b.items():\n            if v is None:\n                out.pop(k, None)\n            elif isinstance(v, dict):\n                out[k] = merge(out[k] if isinstance(out.get(k),dict) else {}, v)\n            else:\n                out[k] = v\n        return out\n    result = {}\n    for patch in data:\n        result = merge(result, patch)\n    return result",
+  "cases": [
+    {
+      "input": [],
+      "expected": {}
+    },
+    {
+      "input": [
+        {
+          "a": {
+            "b": 1,
+            "d": 3
+          }
+        },
+        {
+          "a": {
+            "b": null,
+            "c": 0
+          }
+        }
+      ],
+      "expected": {
+        "a": {
+          "c": 0,
+          "d": 3
+        }
+      }
+    },
+    {
+      "input": [
+        {
+          "a": false
+        },
+        {
+          "a": {
+            "b": null
+          }
+        }
+      ],
+      "expected": {
+        "a": {}
+      }
+    },
+    {
+      "input": [
+        {
+          "a": [
+            1,
+            2
+          ]
+        },
+        {
+          "a": [],
+          "b": false
+        }
+      ],
+      "expected": {
+        "a": [],
+        "b": false
+      }
+    },
+    {
+      "input": [
+        {
+          "a": 1
+        },
+        {
+          "a": null
+        },
+        {
+          "a": 0
+        }
+      ],
+      "expected": {
+        "a": 0
+      }
+    }
+  ]
+}

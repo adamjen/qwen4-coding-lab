@@ -1,0 +1,551 @@
+{
+  "id": "weighted-split",
+  "family": "weighted-split",
+  "track": "algo",
+  "author": "@aryan0078",
+  "license": "Apache-2.0",
+  "origin": "Original Qwen4 Coding Lab development problem. AI-assisted with OpenAI Codex. Reference checked against a separate oracle.",
+  "prompt": "Input [s,prices]. prices maps nonempty lowercase words to integer prices which may be negative. Split lowercase string s completely into listed words. Adjacent identical words are forbidden. Minimize total price, then minimize word count, then choose the lexicographically smallest word array. Return [totalPrice,words] or null if impossible. Empty string costs zero. At most 200 characters and 50 words.",
+  "reference": "def solve(data):\n    from functools import lru_cache\n    s,cost=data\n    @lru_cache(None)\n    def f(i,prev):\n        if i==len(s):return (0,0,[])\n        best=None\n        for w,v in cost.items():\n            if w==prev or not s.startswith(w,i):continue\n            tail=f(i+len(w),w)\n            if tail:\n                cand=(v+tail[0],1+tail[1],[w]+tail[2])\n                if best is None or cand<best:best=cand\n        return best\n    x=f(0,None)\n    return [x[0],x[2]] if x else None",
+  "cases": [
+    {
+      "input": [
+        "",
+        {}
+      ],
+      "expected": [
+        0,
+        []
+      ]
+    },
+    {
+      "input": [
+        "aaa",
+        {
+          "a": 1,
+          "aa": 2
+        }
+      ],
+      "expected": [
+        3,
+        [
+          "a",
+          "aa"
+        ]
+      ]
+    },
+    {
+      "input": [
+        "aa",
+        {
+          "a": 0
+        }
+      ],
+      "expected": null
+    },
+    {
+      "input": [
+        "abab",
+        {
+          "ab": -2,
+          "a": 0,
+          "b": 0
+        }
+      ],
+      "expected": [
+        -2,
+        [
+          "a",
+          "b",
+          "ab"
+        ]
+      ]
+    },
+    {
+      "input": [
+        "abc",
+        {
+          "abc": 2,
+          "a": 1,
+          "bc": 1
+        }
+      ],
+      "expected": [
+        2,
+        [
+          "abc"
+        ]
+      ]
+    },
+    {
+      "input": [
+        "baaabaabbaab",
+        {
+          "a": -2,
+          "b": 2,
+          "aa": -1,
+          "ab": 0,
+          "ba": -1,
+          "bb": -2,
+          "aba": 1,
+          "bab": -1
+        }
+      ],
+      "expected": [
+        -9,
+        [
+          "ba",
+          "aa",
+          "ba",
+          "a",
+          "bb",
+          "a",
+          "ab"
+        ]
+      ]
+    },
+    {
+      "input": [
+        "babaaabbbbbb",
+        {
+          "a": 1,
+          "b": -1,
+          "aa": 2,
+          "ab": -1,
+          "ba": -1,
+          "bb": 3,
+          "aba": 3,
+          "bab": -1
+        }
+      ],
+      "expected": [
+        4,
+        [
+          "b",
+          "ab",
+          "aa",
+          "ab",
+          "bb",
+          "b",
+          "bb"
+        ]
+      ]
+    },
+    {
+      "input": [
+        "bbbbbaaabbaa",
+        {
+          "a": -1,
+          "b": 0,
+          "aa": 1,
+          "ab": 2,
+          "ba": -2,
+          "bb": 3,
+          "aba": 0,
+          "bab": 0
+        }
+      ],
+      "expected": [
+        -1,
+        [
+          "b",
+          "bb",
+          "b",
+          "ba",
+          "a",
+          "ab",
+          "ba",
+          "a"
+        ]
+      ]
+    },
+    {
+      "input": [
+        "aaabbbbbaaaa",
+        {
+          "a": -2,
+          "b": 1,
+          "aa": 3,
+          "ab": 3,
+          "ba": 3,
+          "bb": 1,
+          "aba": 0,
+          "bab": -2
+        }
+      ],
+      "expected": [
+        3,
+        [
+          "a",
+          "aa",
+          "bb",
+          "b",
+          "bb",
+          "a",
+          "aa",
+          "a"
+        ]
+      ]
+    },
+    {
+      "input": [
+        "bbaaaaaaabab",
+        {
+          "a": 2,
+          "b": 0,
+          "aa": 0,
+          "ab": -1,
+          "ba": -1,
+          "bb": 1,
+          "aba": 1,
+          "bab": -1
+        }
+      ],
+      "expected": [
+        2,
+        [
+          "b",
+          "ba",
+          "a",
+          "aa",
+          "a",
+          "aa",
+          "bab"
+        ]
+      ]
+    },
+    {
+      "input": [
+        "baabbabaabab",
+        {
+          "a": -2,
+          "b": 2,
+          "aa": 0,
+          "ab": -1,
+          "ba": -2,
+          "bb": -1,
+          "aba": 3,
+          "bab": -2
+        }
+      ],
+      "expected": [
+        -13,
+        [
+          "ba",
+          "a",
+          "bb",
+          "a",
+          "ba",
+          "a",
+          "bab"
+        ]
+      ]
+    },
+    {
+      "input": [
+        "babbbbbaabba",
+        {
+          "a": 1,
+          "b": 1,
+          "aa": -1,
+          "ab": 1,
+          "ba": -1,
+          "bb": 3,
+          "aba": 2,
+          "bab": 0
+        }
+      ],
+      "expected": [
+        3,
+        [
+          "bab",
+          "b",
+          "bb",
+          "ba",
+          "ab",
+          "ba"
+        ]
+      ]
+    },
+    {
+      "input": [
+        "aababbbbbabb",
+        {
+          "a": -2,
+          "b": -1,
+          "aa": 3,
+          "ab": 1,
+          "ba": 3,
+          "bb": 0,
+          "aba": 3,
+          "bab": 0
+        }
+      ],
+      "expected": [
+        -6,
+        [
+          "a",
+          "ab",
+          "a",
+          "b",
+          "bb",
+          "b",
+          "bab",
+          "b"
+        ]
+      ]
+    },
+    {
+      "input": [
+        "bbabbaaaabbb",
+        {
+          "a": 2,
+          "b": 0,
+          "aa": -1,
+          "ab": -2,
+          "ba": -2,
+          "bb": -2,
+          "aba": 0,
+          "bab": 0
+        }
+      ],
+      "expected": [
+        -11,
+        [
+          "bb",
+          "ab",
+          "ba",
+          "aa",
+          "ab",
+          "bb"
+        ]
+      ]
+    },
+    {
+      "input": [
+        "abaabaaaaaaa",
+        {
+          "a": 0,
+          "b": -1,
+          "aa": -1,
+          "ab": -2,
+          "ba": 1,
+          "bb": 3,
+          "aba": 1,
+          "bab": 1
+        }
+      ],
+      "expected": [
+        -6,
+        [
+          "ab",
+          "a",
+          "ab",
+          "a",
+          "aa",
+          "a",
+          "aa",
+          "a"
+        ]
+      ]
+    },
+    {
+      "input": [
+        "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+        {
+          "a": 0,
+          "b": 0,
+          "ab": 5,
+          "ba": 6,
+          "aba": 3,
+          "bab": 1
+        }
+      ],
+      "expected": [
+        0,
+        [
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b",
+          "a",
+          "b"
+        ]
+      ]
+    }
+  ]
+}

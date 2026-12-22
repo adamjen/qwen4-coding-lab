@@ -20,6 +20,7 @@ from .smoke import NoRedirect
 OPUS = "claude-opus-5-5"
 IMAGE = "python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14"
 SUITE = Path(__file__).resolve().parents[1] / "benchmarks/core-v1"
+CURRENT = SUITE.with_name("core-v2")
 PREFIX = ("Return Python 3.12 source only. Implement solve(data) using the standard "
           "library. Accept one decoded JSON argument. Return a JSON value. No I/O, "
           "files, network, markdown or prose. Calls may repeat.\n\n")
@@ -166,6 +167,48 @@ def request(task, arm, args):
     return code, stats
 
 
+def public_author(value):
+    handle = value.removeprefix("@")
+    if not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?", handle) or "--" in handle:
+        raise argparse.ArgumentTypeError("Supply a public GitHub handle")
+    return "@" + handle
+
+
+def extract(code):
+    """Isolate exactly one complete Python block, without editing its contents."""
+    if not isinstance(code, str) or len(code) > 64000 or not code.strip():
+        return None, "invalid"
+    lines = code.splitlines(keepends=True)
+    markers = [(n, m[1], m[2].strip().lower()) for n, line in enumerate(lines)
+               if (m := re.fullmatch(r"[ ]{0,3}(`{3,}|~{3,})(.*)", line.rstrip("\r\n")))]
+    if not markers:
+        return code, "raw"
+    if len(markers) != 2:
+        return None, "ambiguous"
+    (start, opening, lang), (end, closing, tail) = markers
+    if (lang not in ("", "python", "py", "python3") or tail
+            or opening[0] != closing[0] or len(closing) < len(opening)):
+        return None, "invalid"
+    body = "".join(lines[start+1:end])
+    if not body.strip():
+        return None, "invalid"
+    return body, "fenced"
+
+
+def evaluate(task, code, finish, protocol):
+    """One attempt, one candidate. A raw-format audit is never a second solution."""
+    if finish in ("length", "max_tokens"):
+        return "truncated", {"format": "truncated", "strict_outcome": "truncated"}
+    if protocol.get("version") != "python-function-v2":
+        return grade(task, code), {}
+    source, fmt = extract(code)
+    if source is None:
+        return "invalid_submission", {"format": fmt, "strict_outcome": "invalid_submission"}
+    status = grade(task, source)
+    strict = grade(task, code) if fmt == "fenced" else status
+    return status, {"format": fmt, "strict_outcome": strict}
+
+
 def run(tasks, args, protocol):
     parsed = urlsplit(args.base_url)
     if (parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username is not None
@@ -181,7 +224,7 @@ def run(tasks, args, protocol):
         raise ValueError("Use a new output directory")
     preflight(tasks)
     directory.mkdir(parents=True)
-    meta = dict(protocol, utc=datetime.now(timezone.utc).isoformat(), candidate=args.model,
+    meta = dict(protocol, author=getattr(args, "author", None), utc=datetime.now(timezone.utc).isoformat(), candidate=args.model,
                 reference=OPUS if args.with_opus else None, task_count=len(tasks))
     (directory / "run.json").write_text(json.dumps(meta, indent=2))
     ids = {}
@@ -197,13 +240,10 @@ def run(tasks, args, protocol):
             elapsed = round(time.monotonic() - start, 3)
             if ids.setdefault(arm, stats["returned_model"]) != stats["returned_model"]:
                 raise RuntimeError("Model changed mid-run. No score.")
-            if stats["finish"] in ("length", "max_tokens"):
-                status = "truncated"
-            else:
-                status = grade(task, code)
+            status, audit = evaluate(task, code, stats["finish"], protocol)
             row = dict(task=task["id"], family=task["family"], track=task["track"],
                        model=OPUS if arm == "opus" else args.model, protocol=protocol["digest"],
-                       passed=status == "pass", outcome=status, seconds=elapsed, **stats)
+                       passed=status == "pass", outcome=status, seconds=elapsed, **audit, **stats)
             with (directory / (arm + ".jsonl")).open("a", encoding="utf-8") as f:
                 print(canonical(row), file=f)
             print(task["id"], arm, status, flush=True)
@@ -220,6 +260,8 @@ def run(tasks, args, protocol):
 def make_protocol(tasks, name, max_tokens=4096):
     protocol = {"version": "python-function-v1", "image": IMAGE,
                 "max_tokens": max_tokens, "suite": name}
+    if name != "core-v1":
+        protocol.update(version="python-function-v2", extraction="single-python-fence-v1")
     payload = canonical([tasks, PREFIX, WRAPPER, protocol])
     return {**protocol, "digest": hashlib.sha256(payload.encode()).hexdigest()}
 
@@ -227,10 +269,11 @@ def make_protocol(tasks, name, max_tokens=4096):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=["check", "verify", "run"])
-    p.add_argument("--suite", type=Path, default=SUITE)
+    p.add_argument("--suite", type=Path, default=CURRENT)
     p.add_argument("--max-tokens", type=int, default=4096)
     p.add_argument("--base-url")
     p.add_argument("--model")
+    p.add_argument("--author", type=public_author, help="Public GitHub handle for shared results")
     p.add_argument("--out", type=Path)
     p.add_argument("--with-opus", action="store_true", help="Send paid requests to Anthropic")
     args = p.parse_args()

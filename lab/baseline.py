@@ -1,4 +1,4 @@
-"""One candidate-only run of core-v1, using bounded parallel inference."""
+"""One candidate-only run of a versioned suite, using bounded parallel inference."""
 import argparse
 import hashlib
 import json
@@ -34,6 +34,8 @@ def main():
     parser.add_argument("--model", required=True)
     parser.add_argument("--workers", type=int, choices=range(1, 5), default=1)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--suite", type=Path, default=bench.CURRENT)
+    parser.add_argument("--author", type=bench.public_author, help="Public GitHub handle for shared results")
     args = parser.parse_args()
     args.max_tokens = 4096
     url = urlsplit(args.base_url)
@@ -43,23 +45,22 @@ def main():
     if os.getenv("LAB_API_KEY") and url.scheme != "https" and url.hostname not in (
             "localhost", "127.0.0.1", "::1"):
         parser.error("Use HTTPS or loopback with credentials")
-    tasks = bench.validate(bench.SUITE)
-    protocol = bench.make_protocol(tasks, bench.SUITE.name, args.max_tokens)
+    tasks = bench.validate(args.suite)
+    protocol = bench.make_protocol(tasks, args.suite.name, args.max_tokens)
     args.out.mkdir(parents=True, exist_ok=False)
     bench.preflight(tasks)
     utc, wall, answers = measure(tasks, args)
     rows = []
     for task, (code, stats) in zip(tasks, answers):
-        outcome = ("truncated" if stats["finish"] in ("length", "max_tokens")
-                   else bench.grade(task, code))
+        outcome, audit = bench.evaluate(task, code, stats["finish"], protocol)
         digest = hashlib.sha256(code.encode()).hexdigest() if isinstance(code, str) else None
         row = dict(task=task["id"], track=task["track"], family=task["family"],
                    protocol=protocol["digest"], model=args.model, outcome=outcome,
                    passed=outcome == "pass", answer_sha256=digest,
-                   cases=len(task["cases"]), **stats)
+                   cases=len(task["cases"]), **audit, **stats)
         rows.append(row)
         print(task["id"], outcome, stats["seconds"], flush=True)
-    meta = dict(protocol, utc=utc, candidate=args.model, reference=None, task_count=len(tasks),
+    meta = dict(protocol, author=args.author, utc=utc, candidate=args.model, reference=None, task_count=len(tasks),
                 workers=args.workers, inference_wall_seconds=wall)
     (args.out / "candidate.jsonl").write_text("".join(bench.canonical(r)+"\n" for r in rows))
     (args.out / "run.json").write_text(json.dumps(meta, indent=2)+"\n")

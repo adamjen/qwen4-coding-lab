@@ -1,0 +1,69 @@
+{
+  "id": "range-count",
+  "track": "algo",
+  "family": "range-count",
+  "author": "Qwen4 Coding Lab contributors",
+  "license": "Apache-2.0",
+  "origin": "Original public development exercise, AI-assisted",
+  "prompt": "Input is [values, low, high] where values is an array of signed integers and low <= high. Count the nonempty contiguous subarrays whose sum is in the inclusive range. Return an integer.",
+  "reference": "def solve(data):\n    xs,l,h = data\n    ans = 0\n    for i in range(len(xs)):\n        s = 0\n        for x in xs[i:]:\n            s += x\n            ans += l <= s <= h\n    return ans",
+  "cases": [
+    {
+      "input": [
+        [],
+        0,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          0,
+          0,
+          0
+        ],
+        0,
+        0
+      ],
+      "expected": 6
+    },
+    {
+      "input": [
+        [
+          -2,
+          5,
+          -1
+        ],
+        -2,
+        2
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          2,
+          -2,
+          2,
+          -2
+        ],
+        0,
+        0
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        [
+          -3,
+          -3,
+          -1
+        ],
+        -6,
+        -3
+      ],
+      "expected": 4
+    }
+  ]
+}
