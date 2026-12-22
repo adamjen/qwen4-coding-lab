@@ -2,6 +2,10 @@
 
 [Project website](https://aryan0078.github.io/qwen4-coding-lab/) · [Goal tracker](https://github.com/aryan0078/qwen4-coding-lab/issues/18) · [Open tasks](https://aryan0078.github.io/qwen4-coding-lab/#work) · [Report a run](docs/REPORTING.md) · [AI guide](docs/AI_GUIDE.md) · [Credits](CREDITS.md)
 
+[![Sponsor](docs/assets/sponsor.svg)](https://aryan0078.github.io/qwen4-coding-lab/#support) [![Buy me a coffee](docs/assets/coffee.svg)](https://aryan0078.github.io/qwen4-coding-lab/#coffee)
+
+Stripe checkout is currently unavailable. You can still [contribute a benchmark run](docs/REPORTING.md) or [take on an open task](https://aryan0078.github.io/qwen4-coding-lab/#work).
+
 ## Goal
 
 **Make Qwen4-35B-A3B-Unbound solve unfamiliar coding tasks more reliably on consumer hardware, then measure how close it gets to Claude Opus 5.5 at a fixed budget.** We study multi-file engineering, frontend and full-stack work, and algorithms. We will test whether learning from failed edits and adapting Qwen4’s n-gram memory reader improve one-attempt solutions.

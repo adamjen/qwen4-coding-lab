@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="36" viewBox="0 0 112 36" role="img" aria-label="Sponsor">
+  <rect width="112" height="36" rx="8" fill="#473bdb"/>
+  <g transform="translate(12 8) scale(.83)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5a5.4 5.4 0 0 0-8 0A5.4 5.4 0 0 0 4 13l8 8 8-8a5.4 5.4 0 0 0 0-8Z"/></g>
+  <text x="40" y="23" font-family="Arial, sans-serif" font-weight="bold" font-size="14" fill="#ffffff">Sponsor</text>
+</svg>
