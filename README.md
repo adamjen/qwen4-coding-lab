@@ -20,7 +20,9 @@ All public scores are development results. The [data separation protocol](docs/D
 
 ## Latest measured result
 
-[**14/18 passed · 77.8%**](https://aryan0078.github.io/qwen4-coding-lab/#baseline) on core-v2 by [@aryan0078](https://github.com/aryan0078), 22 December 2026. Four slots, 92.3 seconds of inference, one attempt per task. [Full run evidence](reports/aryan0078/20261222-core-v2/README.md) · [Contributor runs](https://aryan0078.github.io/qwen4-coding-lab/#runs)
+**Unbound 15/18 (83.3%), Opus 5.5 18/18 (100%).** This first matched run puts Unbound [16.7 points behind](https://aryan0078.github.io/qwen4-coding-lab/#scores). Opus solved every task, so the real gap may be larger. Opus ran through Claude Code, not the API. [Paired evidence](reports/aryan0078/20261222-core-v2-opus-01/README.md)
+
+An earlier Unbound-only run scored [**14/18 passed · 77.8%**](reports/aryan0078/20261222-core-v2/README.md) on core-v2 by [@aryan0078](https://github.com/aryan0078), 22 December 2026. Four slots, 92.3 seconds of inference, one attempt per task. [Full run evidence](reports/aryan0078/20261222-core-v2/README.md) · [Contributor runs](https://aryan0078.github.io/qwen4-coding-lab/#runs)
 
 | Repository logic | Web state | Algorithms | Original six | Harder additions |
 |---|---|---|---|---|
@@ -28,7 +30,7 @@ All public scores are development results. The [data separation protocol](docs/D
 
 Seventeen of 18 answers used Markdown fences. The same responses scored 0/18 as raw Python. The grader now extracts a single Python block and records both outcomes. The [first strict run](docs/results/2026-12-22-unbound/README.md) stays archived. The model and serving settings were unchanged.
 
-No paired Unbound versus Opus result has been submitted. The [public results panel](https://aryan0078.github.io/qwen4-coding-lab/#scores) separates published stock settings from community runs. Our reference machine has two RTX 3060 GPUs with 12 GiB each, 61 GiB usable system RAM and QEngine v2.4.0 running Unbound v1.4 A-KF at 256K context. Training and new weights remain proposed work.
+The [public results panel](https://aryan0078.github.io/qwen4-coding-lab/#scores) separates published stock settings from community runs. Our reference machine has two RTX 3060 GPUs with 12 GiB each, 61 GiB usable system RAM and QEngine v2.4.0 running Unbound v1.4 A-KF at 256K context. Training and new weights remain proposed work.
 
 [Research plan](docs/PLAN.md) · [Contribution guide](CONTRIBUTING.md) · [Run protocol](docs/RUNS.md) · [Agent instructions](AGENTS.md)
 

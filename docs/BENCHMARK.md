@@ -41,6 +41,16 @@ The runner uses Anthropic Messages with model ID `claude-opus-5-5` and provider-
 
 Both arms see the exact same task brief, with no cases or reference code in the request. Order alternates by task. The v2 grader accepts raw Python or exactly one complete Markdown block tagged python, python3, py or untagged. Backtick and tilde fences are supported. Surrounding prose is ignored for a single block. Missing closing fences, multiple blocks, other languages, empty submissions and truncations fail. The grader does not repair code or pick a winning snippet. For a fenced reply the same answer is also evaluated verbatim in a separate container. Only the extracted result contributes to the primary score. See `format` and `strict_outcome` in each row. The same parser and limits apply to both endpoints. Truncation, invalid submissions and execution timeouts count as failures. Transport errors abort the comparison. Do not selectively retry failed tasks. Document aborted attempts and start a complete new run in a fresh directory. No generated source or hidden reasoning is persisted by the runner.
 
+### Use a Claude Code login instead of an API key
+
+`lab.pair_claude_code` asks Opus 5.5 through Claude Code. Sign in with `claude auth login`. Your Claude Code version must support Opus 5.5, or point `--claude` at one that does. It uses your Claude plan's allowance.
+
+```bash
+python3 -m lab.pair_claude_code --base-url http://127.0.0.1:8000/v1 --model qwen4 --author YOUR-HANDLE --out runs/pair-01
+```
+
+Each task gets a fresh session with no tools or project files, at medium effort and a 4,096-token limit. Claude Code adds several hundred tokens of its own text to each prompt, so this is not identical to an API run. Say so in the report by adding `"opus_via": "Claude Code VERSION"` to `credit.json`. The website shows it beside the gap.
+
 ## Read and publish results
 
 - `run.json` records the UTC run time, model labels, image, cap, task count and protocol digest. The digest covers suite content, prompt prefix, wrapper, version and limits. It does not record the git commit, engine version, model file, quant or reasoning setting. [Record those yourself](REPORTING.md#identify-the-run-exactly) before the run.

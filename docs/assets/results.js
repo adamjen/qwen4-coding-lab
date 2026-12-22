@@ -44,7 +44,8 @@ function show(data) {
     const gap = r => Math.abs(r.passed - r.opus);
     const r = pairs.sort((a, b) => gap(a) - gap(b))[0];
     $('#gap').textContent = 'The closest matched run is by ' + r.author + ': ' + r.passed + '/' + data.core.tasks +
-      ' against ' + r.opus + '/' + data.core.tasks + ' for Opus 5.5 on the same core-v2 tasks.';
+      ' against ' + r.opus + '/' + data.core.tasks + ' for Opus 5.5 on the same core-v2 tasks.' + (r.opus === data.core.tasks ? ' Opus solved every task, so the real gap may be larger.' : '') +
+      (r.opus_via ? ' Opus ran through ' + r.opus_via + ', not the API.' : '');
   } else {
     $('#gap').textContent = 'We don’t know yet. Nobody has published a run with Qwen4 and Opus 5.5 on the same lab tasks. The gap will appear here when someone does.';
   }

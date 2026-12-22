@@ -63,13 +63,15 @@ def credit(folder, run):
     require(isinstance(run["candidate"], str) and run["candidate"].strip(), "Missing model")
     time = datetime.fromisoformat(run["utc"])
     require(time.utcoffset() is not None and time.utcoffset().total_seconds() == 0, "Expected UTC")
-    require(set(info) == {"name", "model", "hardware", "runtime", "commit", "ai_assistance"},
+    fields = {"name", "model", "hardware", "runtime", "commit", "ai_assistance"}
+    require(set(info) == fields or (run.get("reference") and set(info) == fields | {"opus_via"}),
             "Use the credit.json template")
     require(all(isinstance(s, str) and s.strip() and len(s) <= 200 for s in info.values()), "Invalid credit")
     require(re.fullmatch("[0-9a-f]{40}", info["commit"]), "Use full git commit")
     return dict(author=author, name=info["name"], hardware=info["hardware"], model=info["model"],
                 utc=run["utc"], id=folder.name, workers=run.get("workers"),
-                wall=run.get("inference_wall_seconds"))
+                wall=run.get("inference_wall_seconds"),
+                opus_via=info.get("opus_via"))
 
 
 def open_entry(folder, run):
