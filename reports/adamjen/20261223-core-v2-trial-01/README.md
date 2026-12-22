@@ -42,6 +42,7 @@ Requires Docker (`python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8
 ## Limitations
 
 - Single attempt per task; no paired Opus comparison; hardware and model variant differ from the lab reference machine (2x RTX 3060, QEngine, Unbound v1.4 A-KF), so this is not a matched replication. Our candidate is the Swift derivative [ukisai/Swift-Qwen4-35B-A3B](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B), not stock Qwen4 or Unbound.
+- Exact model comparison: **ours** = ukisai/Swift-Qwen4-35B-A3B, UD-Q4_K_M GGUF (swift trunk40 build), Strata q4-lite 0.1.77, 1x RTX 3090. **Lab reference (14/18)** = jfiekdjdk/Qwen4-35B-A3B-Unbound-v1.4-QEngine-AKF, GPTQ 8-bit, QEngine v2.4.0, 2x RTX 3060 (per that checkpoint's HF tags: gptq, 8-bit, qengine). Quant, runtime and weight variant all differ; base architecture (Qwen4-35B-A3B MoE) and suite/token budget are identical.
 - Workers 2 vs the reference's 4 (engine slot limit).
 
 ## Credits
