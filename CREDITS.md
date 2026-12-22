@@ -41,7 +41,7 @@ These papers inform experimental design. Listing research here does not mean its
 | Jain et al., [LiveCodeBench](https://arxiv.org/abs/2403.07974) | Fresh algorithm evaluations |
 | Zhao et al., [SpecBench](https://arxiv.org/abs/2605.21384) | Independent checks of combined features |
 
-Potential training tools include [Hugging Face PEFT](https://github.com/huggingface/peft), [PyTorch](https://pytorch.org/) and [Unsloth](https://github.com/unslothai/unsloth). They are not required by the current CLI.
+Potential training tools include [Hugging Face PEFT](https://github.com/huggingface/peft), [PyTorch](https://pytorch.org/) and [Unsloth](https://github.com/unslothai/unsloth). They are not required by the current CLI. The optional [Colab notebook](docs/COLAB.md) uses PyTorch, PEFT, [Transformers](https://github.com/huggingface/transformers) and [Accelerate](https://github.com/huggingface/accelerate). Its small test model is [Qwen2.5-Coder-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct) from the Qwen team, under Apache 2.0.
 
 ## Adding or correcting credit
 
