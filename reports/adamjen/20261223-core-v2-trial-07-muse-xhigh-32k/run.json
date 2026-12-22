@@ -1,0 +1,15 @@
+{
+  "version": "python-function-v2",
+  "image": "python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+  "max_tokens": 32768,
+  "suite": "core-v2",
+  "extraction": "single-python-fence-v1",
+  "digest": "39660e81bffeeb16f033dc9064d77c4aae350d088ac079f339558100f806267a",
+  "author": "adamjen",
+  "utc": "2026-12-22T21:52:53Z",
+  "candidate": "Muse-Glimmer-1.5-30B-Parallel",
+  "reference": null,
+  "task_count": 18,
+  "workers": 2,
+  "inference_wall_seconds": 531
+}
