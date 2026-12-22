@@ -10,7 +10,9 @@
 2. **Demonstrate improvement.** On fresh tasks, target at least five percentage points above unchanged Unbound, with a paired 95% interval above zero, no track down more than three points by point estimate and no new blocking tool failures.
 3. **Measure the remaining gap.** Reserve a parity claim for a preregistered independent comparison whose entire paired 95% interval lies within ±3 percentage points of Opus on the declared task mix. Recheck the final deployment on consumer GPUs.
 
-**Current status** — No verified Unbound versus Opus result has been submitted. The [public results panel](https://aryan0078.github.io/qwen4-coding-lab/#scores) separates published stock settings from community runs. Our reference machine has two RTX 3060 GPUs with 12 GiB each, 61 GiB usable system RAM and QEngine v2.4.0 running Unbound v1.4 A-KF at 256K context. Training and new weights remain proposed work.
+**First [Unbound baseline](https://aryan0078.github.io/qwen4-coding-lab/#baseline) · 22 December 2026** — 1/6 tasks passed (16.7%) on core-v1 in 23.6 seconds of parallel inference. Five submissions hit runtime errors. In a separate sample, removing Markdown fences changed 0/6 passes to 4/6 on those same replies. [See both runs and the limitations](docs/results/2026-12-22-unbound/README.md).
+
+No paired Unbound versus Opus result has been submitted. The [public results panel](https://aryan0078.github.io/qwen4-coding-lab/#scores) separates published stock settings from community runs. Our reference machine has two RTX 3060 GPUs with 12 GiB each, 61 GiB usable system RAM and QEngine v2.4.0 running Unbound v1.4 A-KF at 256K context. Training and new weights remain proposed work.
 
 [Research plan](docs/PLAN.md) · [Contribution guide](CONTRIBUTING.md) · [Run protocol](docs/RUNS.md) · [Agent instructions](AGENTS.md)
 

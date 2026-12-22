@@ -1,0 +1,13 @@
+{
+  "version": "python-function-v1",
+  "image": "python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+  "max_tokens": 4096,
+  "suite": "core-v1",
+  "digest": "778037159bf5ede16b5132469c6937abdd9c1a300a685b9ccf07777b12a7458c",
+  "utc": "2026-12-22T11:15:00.381441+00:00",
+  "candidate": "qwen4",
+  "reference": null,
+  "task_count": 6,
+  "workers": 4,
+  "inference_wall_seconds": 23.604
+}

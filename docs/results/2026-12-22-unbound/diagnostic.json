@@ -1,0 +1,85 @@
+{
+  "utc": "2026-12-22T11:15:53.656290+00:00",
+  "workers": 4,
+  "model": "qwen4",
+  "inference_wall_seconds": 22.092,
+  "version": "python-function-v1",
+  "image": "python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+  "max_tokens": 4096,
+  "suite": "core-v1",
+  "digest": "778037159bf5ede16b5132469c6937abdd9c1a300a685b9ccf07777b12a7458c",
+  "rows": [
+    {
+      "task": "build-impact",
+      "strict": "runtime_error",
+      "single_fence": true,
+      "after_unwrap": "wrong",
+      "answer_sha256": "9889e08dde9b08290c6d72b760d3c224a939b497ac49040b46b82793851f112a",
+      "returned_model": "qwen4-35b-a3b-qengine",
+      "finish": "stop",
+      "input_tokens": 137,
+      "output_tokens": 1005,
+      "seconds": 13.524
+    },
+    {
+      "task": "cyclic-spacing",
+      "strict": "runtime_error",
+      "single_fence": true,
+      "after_unwrap": "pass",
+      "answer_sha256": "b2b76b0cebac39c5d0e074cab4d62416a6a12450c81cde4c9fc1fa4e5d585b5c",
+      "returned_model": "qwen4-35b-a3b-qengine",
+      "finish": "stop",
+      "input_tokens": 142,
+      "output_tokens": 1881,
+      "seconds": 21.887
+    },
+    {
+      "task": "layered-config",
+      "strict": "runtime_error",
+      "single_fence": true,
+      "after_unwrap": "wrong",
+      "answer_sha256": "938cbe48ee96f4f262df2ceb36cb06a9dd376addba3dbe80a976b696d652e0ff",
+      "returned_model": "qwen4-35b-a3b-qengine",
+      "finish": "stop",
+      "input_tokens": 123,
+      "output_tokens": 602,
+      "seconds": 7.939
+    },
+    {
+      "task": "optimistic-cart",
+      "strict": "runtime_error",
+      "single_fence": true,
+      "after_unwrap": "pass",
+      "answer_sha256": "7da217cf4e234404a3854a3c6483f9dc2fc0d8d7c797011f0f4a7f1d3bff01c6",
+      "returned_model": "qwen4-35b-a3b-qengine",
+      "finish": "stop",
+      "input_tokens": 154,
+      "output_tokens": 1108,
+      "seconds": 15.134
+    },
+    {
+      "task": "range-count",
+      "strict": "runtime_error",
+      "single_fence": true,
+      "after_unwrap": "pass",
+      "answer_sha256": "17f2388ccc13a951d941005cdedaccb8608bf806bbb510211eeb36aa3389692b",
+      "returned_model": "qwen4-35b-a3b-qengine",
+      "finish": "stop",
+      "input_tokens": 110,
+      "output_tokens": 847,
+      "seconds": 10.621
+    },
+    {
+      "task": "route-match",
+      "strict": "runtime_error",
+      "single_fence": true,
+      "after_unwrap": "pass",
+      "answer_sha256": "177f4293d339f57eeabeea4d3b007d8ec52ee06e74cde360c9f0e6b90a8bef50",
+      "returned_model": "qwen4-35b-a3b-qengine",
+      "finish": "stop",
+      "input_tokens": 156,
+      "output_tokens": 824,
+      "seconds": 8.568
+    }
+  ]
+}

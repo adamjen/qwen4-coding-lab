@@ -15,8 +15,11 @@ for(let i=0;i<420;i++){
 }
 let angle=-.15,tilt=-.39,spin=-.39,drag=null,clock=0,prev=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches,shown=true;
 let W,H,dpr,raf;
-const inks=['#aaa5fb','#9994fa','#8a83fb','#776afb','#6655f6','#5444f4','#4235ed','#3526e0','#2419ce','#1c10bc'];
+const lightInks=['#aaa5fb','#9994fa','#8a83fb','#776afb','#6655f6','#5444f4','#4235ed','#3526e0','#2419ce','#1c10bc'];
+const darkInks=['#403399','#5242bb','#6753d9','#795ef2','#8874ff','#9487ff','#9c98ff','#abb0ff','#c0c7ff','#d5e2ff'];
+new MutationObserver(()=>{if(W)draw();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 function draw(){
+  const inks=document.documentElement.dataset.theme==='dark'?darkInks:lightInks;
   const a=angle+.19*sin(clock),b=tilt+.24*sin(clock*.67),s=spin+.1*sin(clock*.58);
   const ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b),cs=cos(s),ss=sin(s);
   let minX=9,minY=9,maxX=-9,maxY=-9;
